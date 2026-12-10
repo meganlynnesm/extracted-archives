@@ -214,6 +214,13 @@ __STORY__
 .walk .inl{display:none}
 @media(max-width:900px){.walk{grid-template-columns:1fr}.walk .panel{display:none}.walk .step{min-height:auto;opacity:1;padding:28px 0}.walk .inl{display:block;margin-bottom:16px;background:var(--ink)}.walk .steps{padding:0}}
 </style>
+<section class="band maps" id="maps"><div class="wrap">
+  <h2>Map series</h2>
+  <div class="mapstage">
+    <ol class="mleg"><li class="mlg"><span class="sw" style="background:#6E9184"></span><span class="lt">WHAT THE LAND IS NOW</span><span class="ld">CORINE land cover, four classes</span><span class="ls">CORINE Land Cover 2018: EPA; UKCEH (OGL)</span></li><li class="mlg"><span class="sw" style="background:#0F3436"></span><span class="lt">DEEP PEAT SOILS</span><span class="ld">Mapped peat soils, hatched by type</span><span class="ls">Irish Peat Soils Map, Gilet et al. 2024, CC BY 4.0; NI peatland survey 1988</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">HOW THE POWER REACHES THEM</span><span class="ld">Transmission lines of 110 kV and over, 387 substations</span><span class="ls">OpenStreetMap contributors (ODbL), Dec 2026</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE WIND ENERGY SITS</span><span class="ld">302 wind farms; 88 centred on peat bog</span><span class="ls">OpenStreetMap (ODbL), Nov 2026; CORINE 2018</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE THE SERVERS SIT</span><span class="ld">35 data centre campuses, 27 in the Dublin inset</span><span class="ls">OpenStreetMap contributors (ODbL), Nov 2026</span></li><li class="mlg"><span class="sw" style="background:#1B1D1C"></span><span class="lt">WHERE THE SERVERS ARE CONTESTED</span><span class="ld">17 of 63 sites contested</span><span class="ls">Atlas of Data Centre Politics, Oct 2026; A03 checks, Nov 2026</span></li></ol>
+    <div class="mframe"><img class="ml" src="media/maps/m02.png" alt="What The Land Is Now map layer" loading="lazy"><img class="ml" src="media/maps/m01.png" alt="Deep Peat Soils map layer" loading="lazy"><img class="ml" src="media/maps/m04.png" alt="How The Power Reaches Them map layer" loading="lazy"><img class="ml" src="media/maps/m05.png" alt="Where Wind Energy Sits map layer" loading="lazy"><img class="ml" src="media/maps/m03.png" alt="Where The Servers Sit map layer" loading="lazy"><img class="ml" src="media/maps/m06.png" alt="Where The Servers Are Contested map layer" loading="lazy"></div>
+  </div>
+</div></section>
 <section class="band" id="prototypes"><div class="wrap" style="max-width:1400px">
   <h2>Prototypes</h2>
   <div class="walk">
@@ -256,22 +263,7 @@ __STORY__
 .archive h2{color:var(--ink)}
 .archive .speech{color:var(--ink)}
 </style>
-<section class="band archive" id="prototype-archive"><div class="wrap" style="max-width:1400px">
-  <h2>Prototype archive</h2>
-  <p class="speech">Earlier prototypes that fed into the project. Scroll or drag sideways.</p>
-  <div class="gallery" id="gallery">
-    <figure class="ga-card"><div class="ga-im"><img src="media/p_contested.jpg" alt="Contested ground" loading="lazy"></div>
-      <figcaption><h3>Contested ground</h3><p>My first prototype was policy-based. It mapped where data centres are, which sites have been contested, and what trends appear. I don’t think it was the best use of the data, and it pushed me toward the archive framing.</p><a href="https://meganlynnesm.github.io/ie-data-atlas/story" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
-    <figure class="ga-card"><div class="ga-im"><img src="media/g_narrative.jpg" alt="Narrative map" loading="lazy"></div>
-      <figcaption><h3>Narrative map</h3><p>A story map of Ireland from 10,000 years ago to 2026, in three parts: the bog as archive and extraction, the data centre as archive and extraction, and the same ground where the two meet.</p><a href="https://meganlynnesm.github.io/extraction-futures/narrative.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
-    <figure class="ga-card"><div class="ga-im"><img src="media/dc_campuses.jpg" alt="Data centre matrix" loading="lazy"></div>
-      <figcaption><h3>Data centre matrix</h3><p>The building footprints of data centre campuses across the island of Ireland, taken from OpenStreetMap and drawn at a common scale, ordered by roof area.</p><div class="tag">[OpenStreetMap via Overpass, ODbL, Nov 2026]</div><a href="https://meganlynnesm.github.io/extraction-futures/matrix.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
-    <figure class="ga-card"><div class="ga-im"><img src="media/news.jpg" alt="In the headlines" loading="lazy"></div>
-      <figcaption><h3>In the headlines</h3><p>A web archive of news headlines on both industries, across Ireland and Northern Ireland, saved as a dated snapshot. It tracks how the public story of peat and data centres has changed over time.</p><div class="tag">[78 news headlines: RTÉ, Irish Times, Irish Examiner, DAERA and others]</div><a href="https://meganlynnesm.github.io/extraction-futures/headlines.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
-    <figure class="ga-card"><div class="ga-im"><img src="media/s_pollen.jpg" alt="Three records the bog keeps" loading="lazy"></div>
-      <figcaption><h3>Three records the bog keeps</h3><p>One record from each part of the archive: a nature record (pollen), an industrial record (coal soot) and a human record (buried farms). Each is drawn from Irish data.</p><div class="tag">[Molloy and O’Connell 2020]</div><a href="https://meganlynnesm.github.io/extraction-futures/pages/bog-archive-three-records.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
-  </div>
-</div></section>
+
 
 <style>footer{padding:28px max(6vw,20px) 40px max(6vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
 footer .foot-link{margin-left:auto;color:var(--lime);text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
@@ -291,8 +283,26 @@ img.ttl{display:inline-block!important;position:static!important;inset:auto!impo
 /* text-only screens: centre of frame */
 .over{align-items:center!important}
 .intro-copy{top:0;bottom:0!important;display:flex;flex-direction:column;justify-content:center;align-items:center}
+
+/* map series: layers stack one by one, then repeat */
+.maps{background:var(--paper);color:var(--ink);min-height:100svh;display:flex;align-items:center}
+.mapstage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:clamp(16px,3vh,40px)}
+.mframe{grid-column:2;position:relative;height:min(78svh,920px);aspect-ratio:1300/1620}
+.mframe .ml{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+.mframe .ml.on{opacity:1}.mframe .ml.dim{opacity:.32}
+.mleg{grid-column:1;justify-self:end;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;max-width:320px}
+.mlg{display:grid;grid-template-columns:12px 1fr;column-gap:10px;opacity:.18;transition:opacity .6s ease}
+.mlg.on{opacity:1}
+.mlg .sw{grid-row:1 / 4;width:12px;height:12px;margin-top:3px;outline:1px solid var(--ink)}
+.mlg .lt{font:400 13px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase}
+.mlg .ld{font:400 15px/1.3 'Crimson Pro',serif}
+.mlg .ls{font:400 10px/1.35 'IBM Plex Mono',monospace;text-transform:uppercase;color:#6b6f6c}
+@media (max-width:820px){.mapstage{grid-template-columns:1fr}.mframe{grid-column:1;height:auto;width:100%}.mleg{grid-column:1;justify-self:start;order:2}}
 </style>
-<footer class="tag"><span>Extracted Archives, CDP colloquium final review</span><a class="foot-link" href="loop.html">Bog to server hall, full screen loop</a></footer>
+<footer class="tag">
+<span>Extracted Archives, CDP colloquium final review</span>
+<a class="foot-link" href="loop.html">Bog to server hall, full screen loop</a>
+</footer>
 
 <script>
 {
@@ -306,7 +316,7 @@ else{
 const depth=document.getElementById('depth');
 // prototypes walk-through: the step nearest the middle of the screen is shown in the panel
 const wSteps=[...document.querySelectorAll('.walk .step')],wMed=[...document.querySelectorAll('.walk .wm')];let wCur=-1;
-{const g=document.getElementById('gallery');let d=null;g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;g.classList.remove('drag')});}
+{const g=document.getElementById('gallery');let d=null;if(g)g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;g.classList.remove('drag')});}
 function fitTl(){document.querySelectorAll('.wm.tl,.tl-inl').forEach(b=>{const f=b.querySelector('iframe');const s=b.clientWidth/900;f.style.transform=`scale(${s})`})}
 addEventListener('resize',fitTl);requestAnimationFrame(fitTl);
 function walkTick(){let best=0,bd=1e9;wSteps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=i}});
@@ -343,6 +353,18 @@ function taTick(){
     if(vis)for(const c of cs){if(!c.classList.contains('on')&&ct>=+c.dataset.t)c.classList.add('on')}}
   requestAnimationFrame(taTick)}
 requestAnimationFrame(taTick);
+}
+</script>
+<script>
+{
+const sec=document.getElementById('maps');
+if(sec){const ims=[...sec.querySelectorAll('.ml')],lis=[...sec.querySelectorAll('.mlg')];let k=-1,vis=false,tm=0;
+ const STEP=2300,HOLD=4200;
+ function show(n){ims.forEach((m,i)=>{m.classList.toggle('on',i<=n&&!(n>=1&&i===0));m.classList.toggle('dim',n>=1&&i===0)});lis.forEach((l,i)=>l.classList.toggle('on',i<=n))}
+ function tick(){if(!vis)return;k++;if(k>=ims.length){k=-1;ims.forEach(m=>m.classList.remove('on','dim'));lis.forEach(l=>l.classList.remove('on'));tm=setTimeout(tick,900);return}
+  show(k);tm=setTimeout(tick,k===ims.length-1?HOLD:STEP)}
+ new IntersectionObserver(es=>{for(const e of es){vis=e.isIntersecting;clearTimeout(tm);if(vis){k=-1;tick()}}},{threshold:.35}).observe(sec);
+}
 }
 </script>
 </body>
