@@ -15,11 +15,13 @@ Extracted Archives is a scroll-through presentation website for the CDP colloqui
 8. Extraction: the servers-into-bog render.
 9. Prototypes walk-through: archive timeline (live, drag sideways), archive receipts, vertical section (Planetary Media film), shared elements (table to ring diagram).
 10. Prototype archive: earlier prototypes in a sideways gallery, each linking to its live page.
+11. Footer link to `loop.html`: the bog to server hall video, full screen and looping (`media/poster_loop.mp4`).
 
 ## Files
 
 ```
 index.html                 the site (built, do not edit by hand)
+loop.html                  full screen bog to server hall loop, for the screen beside the poster
 media/                     videos and images the site uses
 media/sb/                  storyboard images
 media/timeline/            the horizontal archive timeline (p5.js) and its photos

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bog to server hall</title>
+<meta name="claude:search" content="A full-screen looping video player for a gallery screen beside a poster. It plays a bog render with species callouts that glitches into a server hall with callouts for fans and water pipes, then back. Dark kiosk-style page with a single full-screen button that hides itself while the video plays.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet gallery screen, nothing but the film
+   IDEA: a kiosk monitor hung beside the poster
+   PICTURE: the loop itself, edge to edge
+   COLOUR and TYPE: near-black ground, lime #C4E85B tag, IBM Plex Mono as in the callouts
+   LAYOUT: video centred and contained, one control that fades away when idle */
+:root{color-scheme:dark;--bg:#0b0b0a;--ink:#f2f2ed;--lime:#C4E85B}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:15px/1.4 "IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.ui{position:fixed;inset:auto 16px 16px auto;display:flex;gap:8px;transition:opacity .4s}
+.idle .ui{opacity:0;pointer-events:none}
+.idle{cursor:none}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--ink);color:#111;cursor:pointer}
+button.go{background:var(--lime)}
+button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.hint{position:fixed;left:16px;bottom:16px;font-size:13px;color:#bdbdb5;transition:opacity .4s}
+.idle .hint{opacity:0}
+@media(max-width:600px){.hint{display:none}}
+</style>
+<div class="stage" id="stage">
+  <video id="v" src="media/poster_loop.mp4" poster="media/poster_loop.jpg" autoplay muted loop playsinline preload="auto"
+    aria-label="Looping video: an intact bog with species callouts glitches into a server hall with callouts for server fans, a rack fan tray, a chilled water main and a return pipe, then back to the bog."></video>
+</div>
+<div class="hint">F: full screen &nbsp; Space: pause</div>
+<div class="ui">
+  <a href="index.html" style="font:inherit;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;color:#f2f2ed;background:#111">Back to site</a>
+  <button id="pp" type="button">Pause</button>
+  <button id="fs" class="go" type="button">Full screen</button>
+</div>
+<script>
+{
+  const v = document.getElementById('v');
+  const fs = document.getElementById('fs');
+  const pp = document.getElementById('pp');
+  const root = document.documentElement;
+  let userPaused = false;
+  const tryPlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
+  tryPlay();
+  const syncPP = () => { pp.textContent = v.paused ? 'Play' : 'Pause'; };
+  v.addEventListener('play', syncPP); v.addEventListener('pause', syncPP);
+  const isFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const syncFS = () => { fs.textContent = isFull() ? 'Exit full screen' : 'Full screen'; };
+  async function toggleFull() {
+    try {
+      if (isFull()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+      else {
+        const el = root;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      }
+    } catch (e) {
+      try { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch (_) {}
+    }
+    tryPlay();
+  }
+  function togglePlay() { if (v.paused) { userPaused = false; tryPlay(); } else { userPaused = true; v.pause(); } }
+  fs.addEventListener('click', toggleFull);
+  pp.addEventListener('click', togglePlay);
+  v.addEventListener('dblclick', toggleFull);
+  v.addEventListener('click', tryPlay);
+  document.addEventListener('fullscreenchange', syncFS);
+  document.addEventListener('webkitfullscreenchange', syncFS);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); }
+    else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); togglePlay(); }
+  });
+  let t;
+  const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  ['mousemove', 'pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, wake, { passive: true }));
+  wake();
+  // keep looping forever: restart if the browser ever ends or stalls the clip
+  v.loop = true;
+  v.addEventListener('ended', () => { v.currentTime = 0; tryPlay(); });
+  v.addEventListener('stalled', tryPlay);
+  setInterval(() => { if (v.paused && !userPaused && !document.hidden) tryPlay(); }, 3000);
+  // keep the screen from sleeping while the loop plays, where the browser allows it
+  let lock = null;
+  async function keepAwake() {
+    try { if ('wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) {}
+  }
+  keepAwake();
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, keepAwake, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { tryPlay(); keepAwake(); } });
+}
+</script>
+</body>
+</html>
