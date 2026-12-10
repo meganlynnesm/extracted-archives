@@ -298,5 +298,13 @@ t = t.replace('__STORY__', STORY)
 # hook the new script blocks into the page script
 t = t.replace('<script>\n{\nconst reduce=', '<script>' + INTROJS + SBJS + '\n{\nconst reduce=')
 t = t.replace("  walkTick();\n}", "  introTick();walkTick();\n}")
+# titles drawn in Slight Chance (images made from the licensed Adobe Fonts web project), so they show anywhere
+import re as _re, json as _json, os as _os, html as _html
+if _os.path.exists(P('titles.json')):
+    for _x in _json.load(open(P('titles.json'))):
+        _img = '<img class="ttl" src="%s" alt="%s" style="height:%.3fem!important">' % (_x['src'], _html.escape(_x['text']), _x['h'])
+        _pat = _re.compile(r'(<%s\b[^>]*>)\s*%s\s*(</%s>)' % (_x['tag'], _re.escape(_x['text']), _x['tag']))
+        t, _n = _pat.subn(lambda m: m.group(1) + _img + m.group(2), t)
+        if not _n: print('title not found', _x['text'])
 open(P('../index.html'), 'w').write(t)
 print('items', len(ITEMS))
