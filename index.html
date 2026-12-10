@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extracted Archives</title>
+<meta name="claude:search" content="A scroll-down project website for Extracted Archives, a computational design project reading Irish bogs and data centres as two archives of extraction. Scrolling descends through looping Blender renders, a system diagram, a storyboard and prototypes to two futures, extract and balance. Dark, archival and technical in look, like a site-specific film or an annotated core sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;500&family=Crimson+Pro:wght@300;400&display=swap">
+<style>
+/* VOICE quiet, archival, technical: a record being read, not a pitch
+   IDEA scrolling is descending through a core: depth reads as time
+   PICTURE one continuous move driven by scroll: bog, glitch into the server hall, glitch into the archive; the Blender loops, full bleed, read by the machine as you scroll
+   COLOUR ink ground, paper text, chartreuse for data and tech only, night green panels
+   TYPE Share Tech Mono titles, IBM Plex Mono tags in capitals, Crimson Pro Light body */
+:root{color-scheme:dark;--ink:#1B1D1C;--paper:#F4F4F1;--lime:#C2EC5A;--night:#142629;--peat:#0F3436;--rule:#B9BCB8}
+*{box-sizing:border-box;min-width:0;letter-spacing:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:300 18px/1.55 'Crimson Pro',Georgia,serif;overflow-x:clip}
+h1,h2{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;margin:0;line-height:1.05;text-wrap:balance;text-transform:uppercase}
+.tag{font:400 13px/1.35 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--rule)}
+.tag.l{color:var(--lime)}
+.band{padding:clamp(56px,8vw,120px) max(6vw,20px) clamp(56px,8vw,120px) max(6vw,56px)}
+.wrap{max-width:1240px;margin:0 auto}
+video,img{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.rail{position:fixed;left:0;top:0;bottom:0;width:40px;z-index:20;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(244,244,241,.35) 0 1px,transparent 1px 24px) 18px 0/10px 100% no-repeat,repeating-linear-gradient(180deg,rgba(244,244,241,.6) 0 1px,transparent 1px 120px) 18px 0/16px 100% no-repeat}
+.rail i{position:absolute;left:12px;width:22px;height:2px;background:var(--lime);top:0}
+.rail span{position:absolute;left:4px;bottom:18px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 11px 'IBM Plex Mono',monospace;color:var(--rule);text-transform:uppercase}
+@media(max-width:700px){.rail{display:none}.band{padding-left:max(6vw,20px)}}
+</style>
+<div class="rail" aria-hidden="true"><i id="depth"></i><span>[Schematic] depth reads as time</span></div>
+
+<style>
+.scrolly{position:relative;height:260vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.stick video,.stick img{position:absolute;inset:0;height:100%;object-fit:cover}
+</style>
+<style>
+#intro{position:relative;height:580vh}
+#intro .stick{background:var(--ink)}
+.env{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
+.env video{position:absolute;inset:0;height:100%;object-fit:cover;transform-origin:50% 45%;will-change:transform,filter}
+#e1{opacity:1}
+.glc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.stick.gl .env{opacity:0!important}
+#intro .stick::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,21,22,.25),transparent 35%,rgba(11,21,22,.65))}
+.intro-copy{position:absolute;z-index:4;left:max(6vw,56px);right:max(6vw,20px);bottom:clamp(48px,10vh,120px)}
+.intro-copy h1{font-size:clamp(44px,8.5vw,128px)}
+.intro-copy p{font:400 clamp(16px,2vw,24px)/1.3 'IBM Plex Mono',monospace;margin:.6em 0 1.4em}
+.env-tag{position:absolute;z-index:4;left:max(6vw,56px);bottom:clamp(32px,8vh,72px);opacity:0;background:rgba(11,21,22,.75);padding:4px 8px}
+.enter{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;background:rgba(11,21,22,.6);padding:6px 10px;font-size:15px}
+.ink{position:absolute;inset:0;z-index:5;background:var(--ink);opacity:0;pointer-events:none}
+</style>
+<section class="scrolly" id="intro">
+  <div class="stick">
+    <div class="env" id="e1"><video src="media/bog_scrub.mp4" muted playsinline preload="auto" aria-label="Blender render: a slow camera move over an intact blanket bog, moved by scrolling"></video></div>
+    <div class="env" id="e2"><video src="media/hall_scrub.mp4" poster="media/server_hall.jpg" muted playsinline preload="auto" aria-label="Mock-up: a slow walk down a data centre server hall, moved by scrolling"></video></div>
+    <div class="env" id="e3"><video src="media/bog_callouts.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="tag l env-tag" id="t1">[Render] bog intact, Blender</div>
+    <div class="tag l env-tag" id="t2">[Mock-up] server hall, three.js</div>
+    <div class="tag l enter" id="enterTag">[Scroll] enter the archive</div>
+    <div class="intro-copy" id="introCopy">
+      <h1>Extracted Archives</h1>
+      <p>the bog and the server, two records of extraction</p>
+      <div class="tag l">[Scroll] read the archive</div>
+    </div>
+    <div class="ink" id="ink"></div>
+  </div>
+</section>
+
+<style>
+.brief{font-size:clamp(20px,2.2vw,28px);line-height:1.45;max-width:30em;margin:clamp(32px,5vw,64px) 0 0}
+.band h2{font-size:clamp(30px,4vw,48px);margin-bottom:clamp(20px,3vw,36px)}
+.speech{font-size:clamp(19px,1.7vw,23px);line-height:1.5;max-width:34em;margin:0 0 clamp(24px,3vw,40px)}
+.over{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.over>video,.over>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over::before{content:"";position:absolute;inset:0;z-index:1}
+.over.peat::before{background:linear-gradient(90deg,rgba(15,52,54,.93),rgba(15,52,54,.7) 50%,rgba(15,52,54,.2))}
+.over.night::before{background:linear-gradient(90deg,rgba(20,38,41,.88),rgba(20,38,41,.55) 55%,rgba(20,38,41,.2))}
+.over.pos{align-items:center}
+.over.pos::before{background:rgba(20,38,41,.82)}
+.over .wrap{position:relative;z-index:2;width:100%}
+.over .speech{margin-bottom:0;color:var(--paper)}
+.over .src-tag{margin-top:14px;color:var(--rule)}
+.fig-svg{width:100%;height:auto;display:block}
+.mapwrap{max-width:900px}
+.fig-tag{margin-top:14px}
+</style>
+
+<section class="band over peat" id="intro-bog">
+  <video src="media/bog_callouts.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender render of the intact bog with species callouts: downy birch, pine, purple moor-grass, bog moss, ling heather, bog cotton"></video>
+  <div class="wrap">
+    <h2>Introduction</h2>
+    <p class="speech">The project is situated in two typologies: Ireland’s bogs and data centres, which are two environments steeped in extraction. In the domed raised bogs of the Midlands and the blanket bogs of the west coast and mountains, the ground is open, wet and quiet, with sphagnum moss soaking up the rain under bog cotton, heather and purple moor-grass. Because the peatland stays waterlogged, its plants never fully rot, so each year is laid down as a thin layer of peat, creating a slow record of the land.</p>
+    <div class="tag src-tag">[Render] bog intact, Oweninny, Co. Mayo, Blender</div>
+  </div>
+</section>
+
+<section class="band over night" id="intro-dc">
+  <video src="media/server_hall.mp4" poster="media/server_hall.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Mock-up: a slow walk down a data centre server hall"></video>
+  <div class="wrap">
+    <h2>The data centre equivalent</h2>
+    <p class="speech">On the edges of Dublin, where most of Ireland’s data centres sit along the fibre network, the ground is sealed under long, windowless sheds that hum day and night. Inside, cooled air is pushed through rows of servers to carry their heat away, and the record of the present is kept only as long as the power keeps running. I’m tracing how each archive grew from a small scale to a large one, and where the two meet. From there, I speculate two futures: one of extraction, and one of balance.</p>
+    <div class="tag l src-tag">[Mock-up] server hall, three.js</div>
+  </div>
+</section>
+
+<style>
+.brief-band{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.brief-band video{position:absolute;inset:0;height:100%;object-fit:cover}
+.brief-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(15,52,54,.75),rgba(15,52,54,0) 35%)}
+.brief-band .wrap{position:relative;z-index:2;width:100%}
+.brief-band .brief{margin-top:0;color:var(--paper)}
+.brief-band .src-tag{position:absolute;z-index:2;right:max(6vw,20px);bottom:24px;color:var(--rule)}
+</style>
+<section class="band brief-band">
+  <video src="media/two_archives.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender renders: the intact bog, then the bog with its species labelled, a glitch into data centre servers, then the servers with their cooling labelled"></video>
+  <div class="wrap">
+  <h2>Two archives</h2>
+  </div>
+  <div class="tag src-tag">[Render] bog intact and data centre servers, Blender</div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>System diagram</h2>
+  <p class="speech">This diagram shows the project itself. Two archives go in: the bog, with its pollen, artifacts and metals, and the server, with its data, power and permits. Extraction runs through both in different methods: peat is harvested with land records lost, land and resources are extracted for data centres, and our data is “extracted in theory” within the servers. I read both archives through GIS mapping, policy analysis and sourced records. Eight outcomes come out, from the narrative map to the archive receipts, and they lead to two futures: balance, where the bog records again, and extract, where the bog stays milled and server draw keeps rising.</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2112 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="System diagram: the bog archive and the server archive feed what is extracted, through harvesting and resource draw. The project reads both archives and produces section and data analysis, a component matrix, archive timelines, archive receipts, a headlines archive, narrative maps, speculative renders and future simulations, leading to two futures: balance and extract."><circle cx="110" cy="130" r="96" fill="none" stroke="#F4F4F1" stroke-width="2"></circle><text x="110" y="118" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="28" fill="#F4F4F1" text-anchor="middle"><tspan x="110" dy="0.0">bog</tspan><tspan x="110" dy="29.4">archive</tspan></text><circle cx="110" cy="430" r="96" fill="none" stroke="#F4F4F1" stroke-width="2"></circle><text x="110" y="418" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="28" fill="#F4F4F1" text-anchor="middle"><tspan x="110" dy="0.0">server</tspan><tspan x="110" dy="29.4">archive</tspan></text><line x1="206" y1="130" x2="340" y2="130" stroke="#F4F4F1" stroke-width="2"></line><line x1="340" y1="130" x2="340" y2="206" stroke="#F4F4F1" stroke-width="2"></line><polygon points="340,222 333,208 347,208" fill="#F4F4F1"></polygon><text x="216" y="112" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="start"><tspan x="216" dy="0.0">HARVESTING</tspan></text><line x1="206" y1="430" x2="340" y2="430" stroke="#F4F4F1" stroke-width="2"></line><line x1="340" y1="430" x2="340" y2="354" stroke="#F4F4F1" stroke-width="2"></line><polygon points="340,338 333,352 347,352" fill="#F4F4F1"></polygon><text x="216" y="462" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="start"><tspan x="216" dy="0.0">RESOURCE</tspan><tspan x="216" dy="22.5">DRAW</tspan></text><polygon points="240,222 470,222 512,280 470,338 240,338" fill="none" stroke="#F4F4F1" stroke-width="2"></polygon><text x="355" y="272" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="26" fill="#F4F4F1" text-anchor="middle"><tspan x="355" dy="0.0">what is</tspan><tspan x="355" dy="32.5">extracted</tspan></text><rect x="545" y="2" width="895" height="556" fill="none" stroke="#F4F4F1" stroke-width="1.5" stroke-dasharray="6 8"></rect><text x="565" y="40" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="26" fill="#F4F4F1" text-anchor="start"><tspan x="565" dy="0.0">Extracted Archives</tspan></text><line x1="512" y1="280" x2="556" y2="280" stroke="#F4F4F1" stroke-width="2"></line><polygon points="570,280 556,273 556,287" fill="#F4F4F1"></polygon><rect x="570" y="206" width="148" height="148" fill="none" stroke="#F4F4F1" stroke-width="2"></rect><text x="644" y="260" font-family="'IBM Plex Mono',monospace" font-size="20" fill="#F4F4F1" text-anchor="middle"><tspan x="644" dy="0.0">READING</tspan><tspan x="644" dy="23.0">BOTH</tspan><tspan x="644" dy="23.0">ARCHIVES</tspan></text><line x1="718" y1="280" x2="810" y2="280" stroke="#F4F4F1" stroke-width="2"></line><line x1="810" y1="105" x2="810" y2="475" stroke="#F4F4F1" stroke-width="2"></line><line x1="810" y1="105" x2="826" y2="105" stroke="#F4F4F1" stroke-width="2"></line><polygon points="840,105 826,98 826,112" fill="#F4F4F1"></polygon><path d="M840,70 H1020 V108 A32,32 0 0 1 988,140 H872 A32,32 0 0 1 840,108 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="930" y="101" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="930" dy="0.0">SECTION / DATA</tspan><tspan x="930" dy="20.7">ANALYSIS</tspan></text><path d="M1036,70 H1216 V108 A32,32 0 0 1 1184,140 H1068 A32,32 0 0 1 1036,108 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="1126" y="101" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="1126" dy="0.0">COMPONENT</tspan><tspan x="1126" dy="20.7">MATRIX</tspan></text><line x1="1020" y1="105" x2="1036" y2="105" stroke="#F4F4F1" stroke-width="2"></line><line x1="810" y1="280" x2="826" y2="280" stroke="#F4F4F1" stroke-width="2"></line><polygon points="840,280 826,273 826,287" fill="#F4F4F1"></polygon><path d="M840,245 H1020 V283 A32,32 0 0 1 988,315 H872 A32,32 0 0 1 840,283 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="930" y="276" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="930" dy="0.0">ARCHIVE</tspan><tspan x="930" dy="20.7">TIMELINES</tspan></text><path d="M1036,245 H1216 V283 A32,32 0 0 1 1184,315 H1068 A32,32 0 0 1 1036,283 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="1126" y="276" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="1126" dy="0.0">ARCHIVE</tspan><tspan x="1126" dy="20.7">RECEIPTS</tspan></text><line x1="1020" y1="280" x2="1036" y2="280" stroke="#F4F4F1" stroke-width="2"></line><path d="M1232,245 H1412 V283 A32,32 0 0 1 1380,315 H1264 A32,32 0 0 1 1232,283 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="1322" y="276" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="1322" dy="0.0">HEADLINES</tspan><tspan x="1322" dy="20.7">ARCHIVE</tspan></text><line x1="1216" y1="280" x2="1232" y2="280" stroke="#F4F4F1" stroke-width="2"></line><line x1="810" y1="475" x2="826" y2="475" stroke="#F4F4F1" stroke-width="2"></line><polygon points="840,475 826,468 826,482" fill="#F4F4F1"></polygon><path d="M840,440 H1020 V478 A32,32 0 0 1 988,510 H872 A32,32 0 0 1 840,478 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="930" y="471" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="930" dy="0.0">NARRATIVE</tspan><tspan x="930" dy="20.7">MAPS</tspan></text><path d="M1036,440 H1216 V478 A32,32 0 0 1 1184,510 H1068 A32,32 0 0 1 1036,478 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="1126" y="471" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="1126" dy="0.0">SPECULATIVE</tspan><tspan x="1126" dy="20.7">RENDERS</tspan></text><line x1="1020" y1="475" x2="1036" y2="475" stroke="#F4F4F1" stroke-width="2"></line><path d="M1232,440 H1412 V478 A32,32 0 0 1 1380,510 H1264 A32,32 0 0 1 1232,478 Z" fill="none" stroke="#F4F4F1" stroke-width="2"></path><text x="1322" y="471" font-family="'IBM Plex Mono',monospace" font-size="18" fill="#F4F4F1" text-anchor="middle"><tspan x="1322" dy="0.0">FUTURE</tspan><tspan x="1322" dy="20.7">SIMULATIONS</tspan></text><line x1="1216" y1="475" x2="1232" y2="475" stroke="#F4F4F1" stroke-width="2"></line><line x1="1412" y1="475" x2="1470" y2="475" stroke="#F4F4F1" stroke-width="2"></line><line x1="1470" y1="475" x2="1530" y2="425" stroke="#F4F4F1" stroke-width="2"></line><line x1="1470" y1="475" x2="1530" y2="525" stroke="#F4F4F1" stroke-width="2" stroke-dasharray="10 8"></line><text x="1544" y="433" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="30" fill="#F4F4F1" text-anchor="start"><tspan x="1544" dy="0.0">balance</tspan></text><text x="1544" y="533" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="30" fill="#F4F4F1" text-anchor="start"><tspan x="1544" dy="0.0">extract</tspan></text></svg>
+  <div class="tag fig-tag">[Schematic] how the project reads the bog and the server</div>
+</div></section>
+
+<section class="band over night pos" id="positioning">
+  <video src="media/servers.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender render: data centre server racks in elevation, behind the positioning map"></video>
+  <div class="wrap">
+  <h2>Positioning</h2>
+  <p class="speech">This diagram shows where the project sits between its two closest precedents, by mode of design and mode of computation. The Last Ahwari inspires the narrative map, which informs the speculative render and then the future archives. Computational Compost pushes the render toward physical computing.</p>
+  <div class="mapwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Modes of design and computation. Mode of design runs from research and critique up to speculative and critical making; mode of computation runs from records and media through GIS analysis and modelling to physical computing. The Last Ahwari inspires the Narrative Map, which informs the Speculative Render, which informs Future Archives; Computational Compost pushes the Speculative Render."><line x1="351" y1="40" x2="351" y2="372" stroke="#B9BCB8" stroke-width="0.6" stroke-dasharray="6 5"></line><line x1="501" y1="40" x2="501" y2="372" stroke="#B9BCB8" stroke-width="0.6" stroke-dasharray="6 5"></line><line x1="651" y1="40" x2="651" y2="372" stroke="#B9BCB8" stroke-width="0.6" stroke-dasharray="6 5"></line><line x1="196" y1="151" x2="806" y2="151" stroke="#B9BCB8" stroke-width="0.6" stroke-dasharray="6 5"></line><line x1="196" y1="261" x2="806" y2="261" stroke="#B9BCB8" stroke-width="0.6" stroke-dasharray="6 5"></line><line x1="196" y1="30" x2="196" y2="372" stroke="#F4F4F1" stroke-width="1.2"></line><line x1="196" y1="372" x2="806" y2="372" stroke="#F4F4F1" stroke-width="1.2"></line><text x="192" y="18" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="start">mode of design</text><text x="806" y="426" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="end">mode of computation</text><text x="184" y="101" font-family="'IBM Plex Mono',monospace" font-size="15" fill="#F4F4F1" text-anchor="end">CRITICAL MAKING</text><text x="184" y="211" font-family="'IBM Plex Mono',monospace" font-size="15" fill="#F4F4F1" text-anchor="end">SPECULATIVE</text><text x="184" y="321" font-family="'IBM Plex Mono',monospace" font-size="15" fill="#F4F4F1" text-anchor="end">RESEARCH, CRITIQUE</text><text x="276" y="396" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#F4F4F1" text-anchor="middle">RECORDS, MEDIA</text><text x="426" y="396" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#F4F4F1" text-anchor="middle">GIS ANALYSIS</text><text x="576" y="396" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#F4F4F1" text-anchor="middle">MODELLING, RENDER</text><text x="806" y="396" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#F4F4F1" text-anchor="end">PHYSICAL COMPUTING</text><line x1="289.0" y1="316.0" x2="413.0" y2="316.0" stroke="#B9BCB8" stroke-width="1.5" stroke-dasharray="6 5"></line><polygon points="413.0,316.0 405.8,319.5 405.8,312.5" fill="#B9BCB8"></polygon><text x="351" y="306" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="middle">INSPIRES</text><line x1="436.48326494612417" y1="308.3122723728423" x2="565.5167350538758" y2="213.68772762715773" stroke="#C2EC5A" stroke-width="1.5"></line><polygon points="565.5,213.7 561.8,220.8 557.6,215.1" fill="#C2EC5A"></polygon><text x="492" y="250" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="end">INFORMS</text><line x1="576.0" y1="193.0" x2="576.0" y2="109.0" stroke="#C2EC5A" stroke-width="1.5"></line><polygon points="576.0,109.0 579.5,116.2 572.5,116.2" fill="#C2EC5A"></polygon><text x="588" y="160" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="start">INFORMS</text><line x1="715.5167350538758" y1="103.68772762715773" x2="586.4832649461242" y2="198.31227237284227" stroke="#B9BCB8" stroke-width="1.5" stroke-dasharray="6 5"></line><polygon points="586.5,198.3 590.2,191.2 594.4,196.9" fill="#B9BCB8"></polygon><text x="672" y="176" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="start">PUSHES</text><circle cx="276" cy="316" r="11" fill="#B9BCB8"></circle><circle cx="726" cy="96" r="11" fill="#B9BCB8"></circle><circle cx="426" cy="316" r="11" fill="#C2EC5A"></circle><circle cx="576" cy="206" r="11" fill="#C2EC5A"></circle><circle cx="576" cy="96" r="11" fill="#C2EC5A"></circle><text x="276" y="344" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="middle">The Last Ahwari</text><text x="426" y="344" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="middle">Narrative Map</text><text x="426" y="362" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="middle">EXTRACTION X BALANCE</text><text x="596" y="210" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="start">Speculative Render</text><text x="596" y="228" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="start">EXTRACTION X BALANCE</text><text x="556" y="92" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="end">Future Archives</text><text x="556" y="110" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#F4F4F1" text-anchor="end">EXTRACTION X BALANCE</text><text x="806" y="128" font-family="'Slight Chance Mono','Share Tech Mono',monospace" font-size="16" fill="#F4F4F1" text-anchor="end">Computational Compost</text></svg></div>
+  <div class="tag fig-tag">[Schematic] redrawn from the final review deck</div>
+</div>
+</section>
+
+<style>
+.sb-scroll{overflow-x:auto;padding-bottom:8px;scrollbar-color:var(--rule) transparent}
+.sb{display:grid;grid-template-columns:72px repeat(8,minmax(118px,1fr));grid-template-rows:auto repeat(3,auto) auto auto;gap:14px 12px;min-width:1120px;align-items:stretch}
+.sb .tag{text-align:center}
+.sb-h{align-self:end;padding-bottom:2px}
+.sb-row{align-self:center;text-align:left!important}
+.sb{align-items:start}
+.sb-cell{position:relative;display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit;text-align:center}
+.sb-cell .im{display:block;aspect-ratio:400/150;overflow:hidden;background:var(--ink);outline:1px solid rgba(244,244,241,.25)}
+.sb-cell img{height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .2s linear,transform .3s ease}
+.sb-cell .tag{display:block;margin-top:6px;font-size:11px;color:var(--paper)}
+.sb-cell:hover img,.sb-cell:focus-visible img,.sb-cell.on img{filter:none;transform:scale(1.05)}
+.sb-cell:hover .im,.sb-cell:focus-visible .im,.sb-cell.on .im{outline:2px solid var(--lime)}
+.sb-cell:focus-visible{outline:none}
+.sb-cell.tall{align-self:stretch;display:flex;flex-direction:column;height:100%}
+.sb-cell.tall .im{aspect-ratio:auto;flex:1}
+.sb-stack{display:grid;gap:10px}
+.sb-empty{width:100%}
+.sb-empty::before{content:"";display:block;aspect-ratio:400/150;outline:1px dashed rgba(244,244,241,.4)}
+.sb-empty .tag{display:block;margin-top:6px;font-size:11px}
+.sb-zoom{display:flex;align-items:center;gap:10px;padding:18px 0 4px;font-size:18px}
+.sb-zoom b{font-weight:400;color:var(--paper);white-space:nowrap}.sb-zoom b.l{color:var(--lime)}
+.sb-zoom em{font-style:normal;white-space:nowrap}
+.sb-zoom i{flex:1;height:1px;background:var(--rule);opacity:.6}
+.sb-out{color:var(--paper);padding-top:6px}
+#pop{position:fixed;z-index:50;width:min(380px,calc(100vw - 24px));background:var(--ink);outline:1px solid var(--lime);box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .15s linear,transform .15s ease}
+#pop.show{opacity:1;pointer-events:auto;transform:none}
+#pop img{max-height:300px;object-fit:contain;background:var(--ink)}
+#pop .b{padding:12px 14px 14px}
+#pop h3{margin:0 0 8px;font:400 15px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--paper)}
+#pop p{margin:0;font-size:16px;line-height:1.35}
+#pop a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.sb-hint{margin-top:16px}
+</style>
+<section class="band"><div class="wrap" style="max-width:1400px">
+  <h2>Storyboard</h2>
+  <p class="speech">The storyboard reads left to right as the sequence of the project, and top to bottom as past, present and future. It moves from the land, to peat harvesting, to data centres and the first landing cable, to where the two entwine. Then it zooms into both as archives, looks at the communities, and ends with the two futures, extraction and balance, before cycling back to the archive. The bottom row names the outcome for each step, from the narrative map to the archive receipts.</p>
+  <div class="sb-scroll"><div class="sb" id="sb">
+<div class="sb-h"></div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:2">the land</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:3">peat harvesting</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:4">data centres &amp; infrastructure</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:5">where they entwine</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:6">zoom in</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:7">communities</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:8">two futures</div>
+<div class="sb-h tag l" style="grid-row:1;grid-column:9">back to the archive</div>
+<div class="sb-row tag" style="grid-row:2;grid-column:1">past</div>
+<div class="sb-row tag" style="grid-row:3;grid-column:1">present</div>
+<div class="sb-row tag" style="grid-row:4;grid-column:1">future</div>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:2" data-i="0" aria-label="untouched: show image and source"><span class="im"><img src="media/sb/p0.jpg" alt="" loading="lazy"></span><span class="tag">untouched</span></button>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:3" data-i="1" aria-label="harvesting by hand: show image and source"><span class="im"><img src="media/sb/p1.jpg" alt="" loading="lazy"></span><span class="tag">harvesting by hand</span></button>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:4" data-i="2" aria-label="the first landing cable: show image and source"><span class="im"><img src="media/sb/p2.jpg" alt="" loading="lazy"></span><span class="tag">the first landing cable</span></button>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:5" data-i="3" aria-label="decommissioned: show image and source"><span class="im"><img src="media/sb/p3.jpg" alt="" loading="lazy"></span><span class="tag">decommissioned</span></button>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:6" data-i="4" aria-label="bog: what it keeps: show image and source"><span class="im"><img src="media/sb/p4.jpg" alt="" loading="lazy"></span><span class="tag">bog: what it keeps</span></button>
+<button type="button" class="sb-cell" style="grid-row:2;grid-column:7" data-i="5" aria-label="bog: archive of life: show image and source"><span class="im"><img src="media/sb/p5.jpg" alt="" loading="lazy"></span><span class="tag">bog: archive of life</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:2" data-i="6" aria-label="entwined: show image and source"><span class="im"><img src="media/sb/n0.jpg" alt="" loading="lazy"></span><span class="tag">entwined</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:3" data-i="7" aria-label="post-industrial harvesting: show image and source"><span class="im"><img src="media/sb/n1.jpg" alt="" loading="lazy"></span><span class="tag">post-industrial harvesting</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:4" data-i="8" aria-label="current data centres: show image and source"><span class="im"><img src="media/sb/n2.jpg" alt="" loading="lazy"></span><span class="tag">current data centres</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:5" data-i="9" aria-label="integration: show image and source"><span class="im"><img src="media/sb/n3.jpg" alt="" loading="lazy"></span><span class="tag">integration</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:6" data-i="10" aria-label="server: what it keeps: show image and source"><span class="im"><img src="media/sb/n4.jpg" alt="" loading="lazy"></span><span class="tag">server: what it keeps</span></button>
+<button type="button" class="sb-cell" style="grid-row:3;grid-column:7" data-i="11" aria-label="server: archive of life: show image and source"><span class="im"><img src="media/sb/n5.jpg" alt="" loading="lazy"></span><span class="tag">server: archive of life</span></button>
+<div class="sb-empty" style="grid-row:4;grid-column:2"><span class="tag">speculate</span></div>
+<button type="button" class="sb-cell" style="grid-row:4;grid-column:3" data-i="12" aria-label="cycling back to the beginning: show image and source"><span class="im"><img src="media/sb/f1.jpg" alt="" loading="lazy"></span><span class="tag">cycling back to the beginning</span></button>
+<button type="button" class="sb-cell" style="grid-row:4;grid-column:4" data-i="13" aria-label="where they could be: show image and source"><span class="im"><img src="media/sb/f2.jpg" alt="" loading="lazy"></span><span class="tag">where they could be</span></button>
+<button type="button" class="sb-cell" style="grid-row:4;grid-column:5" data-i="14" aria-label="archival: show image and source"><span class="im"><img src="media/sb/f3.jpg" alt="" loading="lazy"></span><span class="tag">archival</span></button>
+<button type="button" class="sb-cell" style="grid-row:4;grid-column:6" data-i="15" aria-label="where is the balance: show image and source"><span class="im"><img src="media/sb/f4.jpg" alt="" loading="lazy"></span><span class="tag">where is the balance</span></button>
+<div class="sb-empty" style="grid-row:4;grid-column:7"><span class="tag">bog records again</span></div>
+<div class="sb-stack" style="grid-row:4;grid-column:8"><button type="button" class="sb-cell" data-i="16" aria-label="extract: show image and source"><span class="im"><img src="media/sb/ext.jpg" alt="" loading="lazy"></span><span class="tag">extract</span></button><button type="button" class="sb-cell" data-i="17" aria-label="balance: show image and source"><span class="im"><img src="media/sb/bal.jpg" alt="" loading="lazy"></span><span class="tag">balance</span></button></div>
+<button type="button" class="sb-cell tall" style="grid-row:2 / 5;grid-column:9" data-i="18" aria-label="back to the archive: show image and source"><span class="im"><img src="media/sb/arc.jpg" alt="" loading="lazy"></span><span class="tag">back to the archive</span></button>
+<div class="sb-row tag" style="grid-row:5;grid-column:1">zoom in</div>
+<div class="sb-zoom tag" style="grid-row:5;grid-column:2 / 10"><b>national</b><i></i><em>scale</em><i></i><b>county</b><i></i><em>scale</em><i></i><b>local</b><i></i><em>zoom back</em><i></i><b class="l">cycle begins again</b></div>
+<div class="sb-row tag" style="grid-row:6;grid-column:1">outcome</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:2">narrative map</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:3">archive timeline</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:4">data centre matrix</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:5">shared elements table</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:6">vertical section</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:7">headlines archive</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:8">speculative render</div>
+<div class="sb-out tag" style="grid-row:6;grid-column:9">archive receipts</div>
+  </div></div>
+  <div class="tag sb-hint">[Hover or tap] each image opens with its source and link</div>
+</div></section>
+<div id="pop" role="dialog" aria-live="polite" aria-label="Image source"><img id="popImg" alt=""><div class="b"><h3 id="popLabel"></h3><p id="popSrc"></p><div class="tag l" id="popKind" style="margin-top:8px"></div></div></div>
+<script>window.SB=[{"img": "media/sb/p0.jpg", "label": "untouched", "kind": "Photograph", "when": "past", "col": "the land", "src": "IPCC Ireland, Blanket bogs", "url": "https://www.ipcc.ie/a-to-z-peatlands/peatland-habitat-types/blanket-bogs/"}, {"img": "media/sb/p1.jpg", "label": "harvesting by hand", "kind": "Photograph", "when": "past", "col": "peat harvesting", "src": "Vala Alta, Ireland’s forgotten fossil fuel", "url": "https://valaalta.co/blogs/writings/irelands-forgotten-fossil-fuel"}, {"img": "media/sb/p2.jpg", "label": "the first landing cable", "kind": "Photograph", "when": "past", "col": "data centres & infrastructure", "src": "Atlantic Cable, Valentia cable trail", "url": "https://atlantic-cable.com/Article/CableTrail/ValentiaHC/index.htm"}, {"img": "media/sb/p3.jpg", "label": "decommissioned", "kind": "Photograph", "when": "past", "col": "where they entwine", "src": "Buildings of Ireland, Lanesborough power station, Co. Longford", "url": "https://www.buildingsofireland.ie/buildings-search/building/13310014/lanesborough-power-station-aghamore-rathcline-by-county-longford"}, {"img": "media/sb/p4.jpg", "label": "bog: what it keeps", "kind": "Photograph", "when": "past", "col": "zoom in", "src": "BBC News Northern Ireland, November 2023", "url": "https://www.bbc.com/news/uk-northern-ireland-67523854"}, {"img": "media/sb/p5.jpg", "label": "bog: archive of life", "kind": "Project drawing", "when": "past", "col": "communities", "src": null, "url": null}, {"img": "media/sb/n0.jpg", "label": "entwined", "kind": "Photograph", "when": "present", "col": "the land", "src": "The Guardian, On Ireland’s peat bogs, June 2025", "url": "https://www.theguardian.com/environment/gallery/2025/jun/15/on-irelands-peat-bogs-climate-action-clashes-with-tradition-in-pictures"}, {"img": "media/sb/n1.jpg", "label": "post-industrial harvesting", "kind": "Photograph", "when": "present", "col": "peat harvesting", "src": "TheJournal, Ireland faces legal action over turf cutting, March 2024", "url": "https://www.thejournal.ie/ireland-legal-action-failure-to-protect-peat-bogs-from-turf-cutting-6326213-Mar2024/"}, {"img": "media/sb/n2.jpg", "label": "current data centres", "kind": "Project map", "when": "present", "col": "data centres & infrastructure", "src": null, "url": null}, {"img": "media/sb/n3.jpg", "label": "integration", "kind": "Photograph", "when": "present", "col": "where they entwine", "src": "An Bord Pleanála, Derryadd rEIAR Chapter 12 (LVIA)", "url": "https://www.pleanala.ie/publicaccess/EIAR-NIS/322204/Volume%20II-%20Main%20Text/11400%20Derryadd%20rEIAR%20-%20Chapter%2012%20LVIA_Final.pdf"}, {"img": "media/sb/n4.jpg", "label": "server: what it keeps", "kind": "Photograph", "when": "present", "col": "zoom in", "src": "Politico, Big Tech’s AI dream is Ireland’s energy nightmare", "url": "https://www.politico.eu/article/big-tech-artificial-intelligence-ai-dream-ireland-energy-nightmare/"}, {"img": "media/sb/n5.jpg", "label": "server: archive of life", "kind": "Project drawing", "when": "present", "col": "communities", "src": null, "url": null}, {"img": "media/sb/f1.jpg", "label": "cycling back to the beginning", "kind": "Photograph", "when": "future", "col": "peat harvesting", "src": "The New York Times, Ireland peat burning and carbon, October 2022", "url": "https://www.nytimes.com/2022/10/04/world/europe/ireland-peat-burning-carbon.html"}, {"img": "media/sb/f2.jpg", "label": "where they could be", "kind": "Project map", "when": "future", "col": "data centres & infrastructure", "src": null, "url": null}, {"img": "media/sb/f3.jpg", "label": "archival", "kind": "Project render", "when": "future", "col": "where they entwine", "src": null, "url": null}, {"img": "media/sb/f4.jpg", "label": "where is the balance", "kind": "Project map", "when": "future", "col": "zoom in", "src": null, "url": null}, {"img": "media/sb/ext.jpg", "label": "extract", "kind": "Project render", "when": "future", "col": "two futures", "src": null, "url": null}, {"img": "media/sb/bal.jpg", "label": "balance", "kind": "Project render", "when": "future", "col": "two futures", "src": null, "url": null}, {"img": "media/sb/arc.jpg", "label": "back to the archive", "kind": "Project drawing", "when": "past to future", "col": "back to the archive", "src": null, "url": null}];</script>
+
+<section class="band over peat" id="extraction">
+  <img src="media/servers_into_bog.jpg" alt="Blender render: server racks dissolving down into the bog" loading="lazy">
+  <div class="wrap">
+    <h2>Extraction</h2>
+    <p class="speech">The bog holds thousands of years of climate and human life in its layers, and peat cutting has removed part of that record. The data centre holds the records of the present, but it needs constant power and cooling. I’m working across national, county and local scales. The communities around both industries give the project its context.</p>
+    <div class="tag src-tag">[Render] servers into bog, Blender</div>
+  </div>
+</section>
+
+<style>
+.walk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.walk .steps{padding:10vh 0 30vh}
+.walk .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .3s linear}
+.walk .step.on{opacity:1}
+.walk .step h3{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.6vw,36px);margin:0 0 16px}
+.walk .step p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.walk .step a{color:var(--lime);text-underline-offset:3px}
+.walk .step .tag{margin-top:12px}
+.walk .panel{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.walk .frame{position:relative;width:100%;aspect-ratio:900/860;background:var(--ink);outline:1px solid rgba(244,244,241,.2)}
+.walk .wm{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.walk .wm.on{pointer-events:auto}
+.walk .wm.tl{overflow:hidden}
+.walk .wm.tl iframe,.tl-inl iframe{position:absolute;left:0;top:0;width:900px;height:860px;border:0;transform-origin:0 0;background:var(--ink)}
+.tl-inl{position:relative;aspect-ratio:900/860;overflow:hidden}
+.walk .wm.on{opacity:1}
+.walk .wm img,.walk .wm video{width:100%;height:100%;object-fit:contain}
+.walk .inl{display:none}
+@media(max-width:900px){.walk{grid-template-columns:1fr}.walk .panel{display:none}.walk .step{min-height:auto;opacity:1;padding:28px 0}.walk .inl{display:block;margin-bottom:16px;background:var(--ink)}.walk .steps{padding:0}}
+</style>
+<section class="band" id="prototypes"><div class="wrap" style="max-width:1400px">
+  <h2>Prototypes</h2>
+  <div class="walk">
+    <div class="steps">
+      <div class="step" data-m="1"><div class="inl tl-inl"><iframe src="media/timeline/index.html" title="Extraction and balance timeline, scroll sideways" loading="lazy"></iframe></div>
+        <h3>Archive timeline</h3>
+        <p>This is the timeline in section, from the bog forming to the two possible futures. Archive photos are linked to their rough dates on the timeline: hand cutting, Portarlington power station in 1950, the drains at Clara, and data centre campuses today. Below the photos is a ground section drawn in code, with depth in metres. The two futures are still to be detailed. Drag the timeline sideways to move through it. <a href="https://meganlynnesm.github.io/extraction-futures/timeline.html" target="_blank" rel="noopener">Open the prototype</a></p>
+        <div class="tag">[Prototype] horizontal timeline, p5.js</div></div>
+      <div class="step" data-m="2"><img class="inl" src="media/receipts.jpg" alt="" loading="lazy">
+        <h3>Archive receipts</h3>
+        <p>The bog and the data centre each print a receipt of what they keep, layer by layer. Anyone can read the bog, because its record is available through research. Not everyone can read the permitted data centre sites and the data they hold, so their receipt reads “Contents: not disclosed”.</p>
+        <div class="tag">[Prototype] receipt printer</div></div>
+      <div class="step" data-m="3"><video class="inl" src="media/pm_section.mp4" poster="media/pm_section.jpg" muted loop playsinline autoplay preload="none" aria-label="Planetary Media film: the bog in section, its archive items revealed layer by layer"></video>
+        <h3>Vertical section</h3>
+        <p>This explores the timeline and speculative futures in section: starting with an untouched bog, its archive, its extraction, the splitting of futures, and looping back to the beginning.</p>
+        <div class="tag">[Film] Planetary Media, bog section, Blender</div></div>
+      <div class="step" data-m="4"><video class="inl" src="media/elements.mp4" poster="media/elements.jpg" muted loop playsinline autoplay preload="none" aria-label="The element tiles move from the periodic table into the ring diagram that links each element to its source, and back"></video>
+        <h3>Shared elements</h3>
+        <p>This asks what each archive is made of. The periodic table marks only sourced elements: ink for elements in Irish bog records, slate for elements built into servers. Copper, silver, tin, antimony and cobalt appear in both. It builds on the metals chart from Liffey Head Bog. The table then opens into rings that join each element to where it was found and what it is built into.</p>
+        <div class="tag">[Rosca et al. 2018; CEDaCI 2019, 2020; USGS]</div></div>
+    </div>
+    <div class="panel"><div class="frame">
+      <div class="wm tl on"><iframe src="media/timeline/index.html" title="Extraction and balance timeline, drag sideways" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="wm"><img src="media/receipts.jpg" alt="" loading="lazy"></div>
+      <div class="wm"><video src="media/pm_section.mp4" poster="media/pm_section.jpg" muted loop playsinline preload="metadata" aria-label="Planetary Media film: the bog in section, its archive items revealed layer by layer"></video></div>
+      <div class="wm"><video src="media/elements.mp4" poster="media/elements.jpg" muted loop playsinline preload="metadata" aria-label="The element tiles move from the periodic table into the ring diagram that links each element to its source, and back"></video></div>
+    </div></div>
+  </div>
+</div></section>
+
+<style>
+.archive{background:var(--paper);color:var(--ink)}
+.archive .tag{color:#5E6360}
+.gallery{display:flex;gap:clamp(20px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 20px;cursor:grab;scrollbar-color:#B9BCB8 transparent}
+.gallery.drag{cursor:grabbing;user-select:none;scroll-snap-type:none}
+.ga-card{flex:0 0 min(560px,82vw);margin:0;scroll-snap-align:start}
+.ga-im{aspect-ratio:16/10;background:var(--ink);overflow:hidden;outline:1px solid #B9BCB8}
+.ga-im img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.ga-card:hover .ga-im img{transform:scale(1.04)}
+.ga-card h3{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(20px,2vw,28px);margin:18px 0 10px}
+.ga-card p{margin:0 0 10px;font-size:18px;line-height:1.45}
+.ga-card a{display:inline-block;margin-top:10px;color:var(--ink);text-underline-offset:3px}
+.archive h2{color:var(--ink)}
+.archive .speech{color:var(--ink)}
+</style>
+<section class="band archive" id="prototype-archive"><div class="wrap" style="max-width:1400px">
+  <h2>Prototype archive</h2>
+  <p class="speech">Earlier prototypes that fed into the project. Scroll or drag sideways.</p>
+  <div class="gallery" id="gallery">
+    <figure class="ga-card"><div class="ga-im"><img src="media/p_contested.jpg" alt="Contested ground" loading="lazy"></div>
+      <figcaption><h3>Contested ground</h3><p>My first prototype was policy-based. It mapped where data centres are, which sites have been contested, and what trends appear. I don’t think it was the best use of the data, and it pushed me toward the archive framing.</p><div class="tag">[Prototype] web map</div><a href="https://meganlynnesm.github.io/ie-data-atlas/story" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/g_narrative.jpg" alt="Narrative map" loading="lazy"></div>
+      <figcaption><h3>Narrative map</h3><p>A story map of Ireland from 10,000 years ago to 2026, in three parts: the bog as archive and extraction, the data centre as archive and extraction, and the same ground where the two meet.</p><div class="tag">[Prototype] story map, Mapbox</div><a href="https://meganlynnesm.github.io/extraction-futures/narrative.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/dc_campuses.jpg" alt="Data centre matrix" loading="lazy"></div>
+      <figcaption><h3>Data centre matrix</h3><p>The building footprints of data centre campuses across the island of Ireland, taken from OpenStreetMap and drawn at a common scale, ordered by roof area.</p><div class="tag">[OpenStreetMap via Overpass, ODbL, Nov 2026]</div><a href="https://meganlynnesm.github.io/extraction-futures/matrix.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/news.jpg" alt="In the headlines" loading="lazy"></div>
+      <figcaption><h3>In the headlines</h3><p>A web archive of news headlines on both industries, across Ireland and Northern Ireland, saved as a dated snapshot. It tracks how the public story of peat and data centres has changed over time.</p><div class="tag">[78 news headlines: RTÉ, Irish Times, Irish Examiner, DAERA and others]</div><a href="https://meganlynnesm.github.io/extraction-futures/headlines.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/s_pollen.jpg" alt="Three records the bog keeps" loading="lazy"></div>
+      <figcaption><h3>Three records the bog keeps</h3><p>One record from each part of the archive: a nature record (pollen), an industrial record (coal soot) and a human record (buried farms). Each is drawn from Irish data.</p><div class="tag">[Molloy and O’Connell 2020]</div><a href="https://meganlynnesm.github.io/extraction-futures/pages/bog-archive-three-records.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+  </div>
+</div></section>
+
+<style>footer{padding:28px max(6vw,20px) 40px max(6vw,56px)}</style>
+<footer class="tag">Extracted Archives, CDP colloquium final review</footer>
+
+<script>
+{
+const intro=document.getElementById('intro'),stick=intro.querySelector('.stick');
+const vBog=document.querySelector('#e1 video'),vSrv=document.querySelector('#e2 video'),vCal=document.querySelector('#e3 video');
+const TG=[1,2].map(n=>document.getElementById('t'+n));
+const copy=document.getElementById('introCopy'),enter=document.getElementById('enterTag'),ink=document.getElementById('ink');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=v=>Math.min(1,Math.max(0,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),sm=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t;
+// one continuous move: bog, glitch into the server hall, glitch back into the bog, glitch into the archive
+const TR=[[0.32,0.42,'bog','srv'],[0.84,0.985,'srv','cal']]; // the last glitch lands on the introduction's own bog, tinted as that section is, so the hand-off has no gap
+// each video is moved by scroll, never looped, so there is no jump: bog plays through 0 to 0.42, the hall through 0.32 to 0.92
+const SPAN={bog:[0,0.42],srv:[0.32,0.985]};
+function zoom(s,p){return s==='bog'?lerp(1,1.12,sm(seg(p,0,0.42))):s==='srv'?lerp(1,1.22,sm(seg(p,0.32,0.985))):1}
+function state(p){
+  for(const [a,b,A,B] of TR){if(p>=a&&p<=b){const m=(p-a)/(b-a);return {A,B,m}}}
+  const A=p<0.32?'bog':p<0.84?'srv':'cal';return {A,B:A,m:0};
+}
+// ---------- WebGL compositor ----------
+const cv=document.createElement('canvas');cv.className='glc';cv.setAttribute('aria-hidden','true');
+let gl=null;
+try{gl=cv.getContext('webgl',{premultipliedAlpha:false,antialias:false})}catch(e){}
+let prog,U={},texB,texS,texC,ok=false;
+if(gl){
+  const vs=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+  const fs=`precision highp float;varying vec2 v;
+  uniform sampler2D tA,tB;uniform float m,g,t,za,zb,ia,ib,aA,aB,ka,kb;uniform vec2 res;
+  const vec3 PEAT=vec3(.059,.204,.212);
+  vec3 tint(vec3 c,float x){float a=x<.5?mix(.93,.7,x/.5):mix(.7,.2,(x-.5)/.5);return mix(c,PEAT,a);}
+  const vec3 INK=vec3(.106,.114,.110);
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  vec2 cover(vec2 uv,float asp,float z){float r=res.x/res.y;vec2 s=r>asp?vec2(1.,asp/r):vec2(r/asp,1.);return (uv-vec2(.5,.55))*s/z+vec2(.5,.55);}
+  vec3 SA(vec2 uv){if(ia>.5)return INK;vec3 c=texture2D(tA,clamp(cover(uv,aA,za),.001,.999)).rgb;return ka>.5?tint(c,uv.x):c;}
+  vec3 SB(vec2 uv){if(ib>.5)return INK;vec3 c=texture2D(tB,clamp(cover(uv,aB,zb),.001,.999)).rgb;return kb>.5?tint(c,uv.x):c;}
+  void main(){
+    vec2 uv=v;
+    if(g<.001){gl_FragColor=vec4(mix(SA(uv),SB(uv),m),1.);return;}
+    float tt=floor(t*12.)/12.;
+    float rows=mix(14.,70.,h(vec2(tt,1.)));
+    float row=floor(uv.y*rows);
+    float off=(h(vec2(row,tt))-.5)*.08*g*step(1.-g*.35,h(vec2(row*1.3,tt+.5)));
+    vec2 u=uv+vec2(off,0.);
+    float col=floor(uv.x*140.);
+    float yl=h(vec2(col,floor(tt*3.)))*.9+.05;
+    if(h(vec2(col,7.1))<g*.35&&uv.y<yl)u.y=mix(u.y,yl,.8);
+    vec2 blk=floor(uv*vec2(16.,9.));
+    float sel=step(h(blk+floor(tt*4.)),m*1.2-.1+(h(vec2(row,tt+2.))-.5)*.35*g);
+    float ca=.004*g;
+    vec3 cA=vec3(SA(u+vec2(ca,0.)).r,SA(u).g,SA(u-vec2(ca,0.)).b);
+    vec3 cB=vec3(SB(u+vec2(ca,0.)).r,SB(u).g,SB(u-vec2(ca,0.)).b);
+    vec3 c=mix(cA,cB,sel);
+    c=mix(mix(SA(uv),SB(uv),m),c,smoothstep(0.,.25,g));
+    float band=step(.97-.08*g,h(vec2(row*2.7,tt+3.)));
+    vec3 tint=h(vec2(row,tt+9.))>.5?vec3(.76,.925,.353):vec3(.79,.66,.78);
+    c=mix(c,dot(c,vec3(.333))*tint*1.5,band*g*.5);
+    c*=1.-.04*g*step(.5,fract(gl_FragCoord.y/3.));
+    gl_FragColor=vec4(c,1.);
+  }`;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
+  try{
+    prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+    const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    ['tA','tB','m','g','t','za','zb','ia','ib','aA','aB','ka','kb','res'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+    const mk=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([27,29,28,255]));return t};
+    texB=mk();texS=mk();texC=mk();gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+    stick.insertBefore(cv,stick.querySelector('.env-tag'));stick.classList.add('gl');ok=true;
+    
+  }catch(e){ok=false;console.warn('glitch compositor off',e)}
+}
+const vid={bog:vBog,srv:vSrv,cal:vCal},tex={bog:texB,srv:texS,cal:texC};
+function size(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(stick.clientWidth*d);cv.height=Math.round(stick.clientHeight*d)}
+if(ok){size();addEventListener('resize',size)}
+let P=0,S=0,visible=false,raf=0;
+const unit={bog:0,srv:1,cal:2};
+function upload(k){const v=vid[k];if(v.readyState>=2&&!v.seeking){gl.activeTexture(gl.TEXTURE0+unit[k]);gl.bindTexture(gl.TEXTURE_2D,tex[k]);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){}}}
+function draw(now){
+  raf=0;if(!ok||!visible)return;
+  S+=(P-S)*(reduce?1:0.14);if(Math.abs(P-S)<0.0002)S=P;
+  const s=state(S),g=reduce?0:0.85*Math.pow(Math.sin(Math.PI*s.m),1.5);
+  const use=new Set([s.A,s.B].filter(k=>k!=='ink'));
+  for(const k of ['bog','srv']){const v=vid[k];if(!v.paused)v.pause();
+    if(v.duration){const sp=SPAN[k],want=Math.min(v.duration-0.04,seg(S,sp[0],sp[1])*v.duration);
+      if(!v.seeking&&Math.abs(v.currentTime-want)>1/60)v.currentTime=want;}
+    if(use.has(k))upload(k)}
+  if(S>0.7){if(vCal.paused){const q=vCal.play();if(q)q.catch(()=>{})}if(use.has('cal'))upload('cal')}else if(!vCal.paused)vCal.pause();
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texB);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texS);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,texC);
+  const uA=unit[s.A]??0;let uB=unit[s.B]??0;if(s.A===s.B)uB=(uA+1)%3; // never point both samplers at one unit
+  gl.uniform1i(U.tA,uA);gl.uniform1i(U.tB,uB);
+  const asp=k=>{const v=vid[k];return v&&v.videoWidth?v.videoWidth/v.videoHeight:16/9};
+  gl.uniform1f(U.m,reduce?Math.round(s.m):s.m);gl.uniform1f(U.g,g);gl.uniform1f(U.t,now/1000);
+  gl.uniform1f(U.za,reduce?1:zoom(s.A,S));gl.uniform1f(U.zb,reduce?1:zoom(s.B,S));
+  gl.uniform1f(U.ia,s.A==='ink'?1:0);gl.uniform1f(U.ib,s.B==='ink'?1:0);gl.uniform1f(U.ka,s.A==='cal'?1:0);gl.uniform1f(U.kb,s.B==='cal'?1:0);
+  gl.uniform1f(U.aA,s.A==='ink'?16/9:asp(s.A));gl.uniform1f(U.aB,s.B==='ink'?16/9:asp(s.B));
+  gl.uniform2f(U.res,cv.width,cv.height);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  raf=requestAnimationFrame(draw);
+}
+if(ok)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(draw);}).observe(intro);
+// fallback without WebGL: plain dissolves between the video layers
+const E=[1,2].map(n=>document.getElementById('e'+n));
+window.introTick=function(){
+  const r=intro.getBoundingClientRect(),h=intro.offsetHeight-innerHeight,p=cl(-r.top/h);P=p;
+  if(!ok){
+    const s=state(p);
+    E[0].style.opacity=s.A==='bog'?1:0;E[1].style.opacity=s.A==='srv'?1:(s.B==='srv'?s.m:0);
+    ink.style.opacity=s.A==='cal'?1:(s.B==='cal'?s.m:0);
+    for(const k of ['bog','srv']){const v=vid[k];if(v.duration){const sp=SPAN[k];v.currentTime=Math.min(v.duration-0.04,seg(p,sp[0],sp[1])*v.duration)}}
+  }
+  const TAG=[[0.08,0.3],[0.44,0.7]];
+  TG.forEach((el,i)=>{const t=TAG[i];el.style.opacity=Math.min(seg(p,t[0],t[0]+0.03),1-seg(p,t[1]-0.03,t[1]))});
+  copy.style.opacity=1-seg(p,0.03,0.11);copy.style.transform=`translateY(${-seg(p,0.03,0.11)*30}px)`;
+  enter.style.opacity=Math.min(seg(p,0.74,0.78),1-seg(p,0.93,0.97));
+  if(ok&&visible&&!raf)raf=requestAnimationFrame(draw);
+};
+}
+
+{
+const pop=document.getElementById('pop'),pImg=document.getElementById('popImg'),pK=document.getElementById('popKind'),pL=document.getElementById('popLabel'),pS=document.getElementById('popSrc');
+let cur=null,hideT=0;
+function place(el){
+  const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,m=12;
+  let x=r.right+m;if(x+w>innerWidth-m)x=r.left-w-m;if(x<m)x=Math.max(m,Math.min(innerWidth-w-m,r.left+r.width/2-w/2));
+  let y=r.top+r.height/2-h/2;
+  if(x===Math.max(m,Math.min(innerWidth-w-m,r.left+r.width/2-w/2))&&(r.right+m+w>innerWidth-m)&&(r.left-w-m<m)){y=r.bottom+m;if(y+h>innerHeight-m)y=r.top-h-m}
+  y=Math.max(m,Math.min(innerHeight-h-m,y));pop.style.left=x+'px';pop.style.top=y+'px';
+}
+function show(el){
+  clearTimeout(hideT);const it=SB[+el.dataset.i];
+  if(cur&&cur!==el)cur.classList.remove('on');cur=el;el.classList.add('on');
+  pImg.src=it.img;pImg.alt=it.label;
+  pK.textContent='['+it.kind+'] '+it.col+(it.when?', '+it.when:'');
+  pL.textContent=it.label;
+  pS.textContent='';
+  if(it.url){pS.append('Source: ');const a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener';a.textContent=it.src;pS.append(a)}
+  else{pS.textContent='Made for this project; data sources are listed below.'}
+  pop.classList.add('show');place(el);
+}
+function hide(now){clearTimeout(hideT);hideT=setTimeout(()=>{pop.classList.remove('show');if(cur){cur.classList.remove('on');cur=null}},now?0:220)}
+document.querySelectorAll('.sb-cell').forEach(el=>{
+  el.addEventListener('mouseenter',()=>show(el));
+  el.addEventListener('mouseleave',()=>hide());
+  el.addEventListener('focus',()=>show(el));
+  el.addEventListener('blur',e=>{if(!pop.contains(e.relatedTarget))hide()});
+  el.addEventListener('click',e=>{if(cur===el&&pop.classList.contains('show')&&e.pointerType!=='mouse'){hide(true)}else{show(el);const a=pS.querySelector('a');if(a&&e.detail===0)a.focus()}});
+});
+pop.addEventListener('mouseenter',()=>clearTimeout(hideT));
+pop.addEventListener('mouseleave',()=>hide());
+pop.addEventListener('focusout',e=>{if(!pop.contains(e.relatedTarget)&&e.relatedTarget!==cur)hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const c=cur;hide(true);c.focus()}});
+document.addEventListener('pointerdown',e=>{if(cur&&!pop.contains(e.target)&&!e.target.closest('.sb-cell'))hide(true)});
+addEventListener('scroll',()=>{if(cur&&pop.classList.contains('show'))place(cur)},{passive:true});
+document.querySelector('.sb-scroll').addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});
+}
+
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('video')].filter(v=>!v.closest('#intro'));
+if(reduce){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
+  vids.forEach(v=>io.observe(v));
+}
+const depth=document.getElementById('depth');
+// prototypes walk-through: the step nearest the middle of the screen is shown in the panel
+const wSteps=[...document.querySelectorAll('.walk .step')],wMed=[...document.querySelectorAll('.walk .wm')];let wCur=-1;
+{const g=document.getElementById('gallery');let d=null;g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;g.classList.remove('drag')});}
+function fitTl(){document.querySelectorAll('.wm.tl,.tl-inl').forEach(b=>{const f=b.querySelector('iframe');const s=b.clientWidth/900;f.style.transform=`scale(${s})`})}
+addEventListener('resize',fitTl);requestAnimationFrame(fitTl);
+function walkTick(){let best=0,bd=1e9;wSteps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=i}});
+  if(best===wCur)return;wCur=best;wSteps.forEach((s,i)=>s.classList.toggle('on',i===best));
+  wMed.forEach((m,i)=>{m.classList.toggle('on',i===best);const v=m.querySelector('video');if(v){if(i===best&&!reduce){const q=v.play();if(q)q.catch(()=>{})}else v.pause()}})}
+const steps={
+  futures:[[0,'[Mock-up] server hall, three.js','Two futures','The server keeps our data, and draws on power and water to do it.'],
+           [0.36,'[Render] extract','Extract','The servers sink into the bog: the bog stays milled and the server draw keeps rising.'],
+           [0.7,'[Render] balance','Balance','The bog records again, with data centres on their own renewable supply.']]
+};
+const secs=[null,document.getElementById('futures')];
+function prog(s){const r=s.getBoundingClientRect();const h=s.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+function set(id,p){
+  const s=document.getElementById(id);
+  s.querySelectorAll('.layer').forEach(l=>{const a=+l.dataset.from,b=+l.dataset.to;const o=Math.min(1,Math.max(0,(p-a)/(b-a)));l.style.opacity=o;if(l.tagName==='VIDEO'&&o>0&&l.paused&&!reduce){const q=l.play();if(q)q.catch(()=>{})}});
+  let cur=steps[id][0];for(const st of steps[id])if(p>=st[0])cur=st;
+  const pre='fut';
+  const t=document.getElementById(pre+'Tag');if(t.textContent!==cur[1]){t.textContent=cur[1];document.getElementById(pre+'Title').textContent=cur[2];document.getElementById(pre+'Text').textContent=cur[3]}
+}
+function tick(){
+  const d=document.documentElement;const total=d.scrollHeight-innerHeight;
+  depth.style.top=(total>0?scrollY/total:0)*(innerHeight-2)+'px';
+  introTick();walkTick();
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',tick);tick();
+}
+</script>
+</body>
+</html>

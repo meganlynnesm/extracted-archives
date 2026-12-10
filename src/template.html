@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extracted Archives</title>
+<meta name="claude:search" content="A scroll-down project website for Extracted Archives, a computational design project reading Irish bogs and data centres as two archives of extraction. Scrolling descends through looping Blender renders, a system diagram, a storyboard and prototypes to two futures, extract and balance. Dark, archival and technical in look, like a site-specific film or an annotated core sample.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;500&family=Crimson+Pro:wght@300;400&display=swap">
+<style>
+/* VOICE quiet, archival, technical: a record being read, not a pitch
+   IDEA scrolling is descending through a core: depth reads as time
+   PICTURE one continuous move driven by scroll: bog, glitch into the server hall, glitch into the archive; the Blender loops, full bleed, read by the machine as you scroll
+   COLOUR ink ground, paper text, chartreuse for data and tech only, night green panels
+   TYPE Share Tech Mono titles, IBM Plex Mono tags in capitals, Crimson Pro Light body */
+:root{color-scheme:dark;--ink:#1B1D1C;--paper:#F4F4F1;--lime:#C2EC5A;--night:#142629;--peat:#0F3436;--rule:#B9BCB8}
+*{box-sizing:border-box;min-width:0;letter-spacing:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:300 18px/1.55 'Crimson Pro',Georgia,serif;overflow-x:clip}
+h1,h2{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;margin:0;line-height:1.05;text-wrap:balance;text-transform:uppercase}
+.tag{font:400 13px/1.35 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--rule)}
+.tag.l{color:var(--lime)}
+.band{padding:clamp(56px,8vw,120px) max(6vw,20px) clamp(56px,8vw,120px) max(6vw,56px)}
+.wrap{max-width:1240px;margin:0 auto}
+video,img{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.rail{position:fixed;left:0;top:0;bottom:0;width:40px;z-index:20;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(244,244,241,.35) 0 1px,transparent 1px 24px) 18px 0/10px 100% no-repeat,repeating-linear-gradient(180deg,rgba(244,244,241,.6) 0 1px,transparent 1px 120px) 18px 0/16px 100% no-repeat}
+.rail i{position:absolute;left:12px;width:22px;height:2px;background:var(--lime);top:0}
+.rail span{position:absolute;left:4px;bottom:18px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 11px 'IBM Plex Mono',monospace;color:var(--rule);text-transform:uppercase}
+@media(max-width:700px){.rail{display:none}.band{padding-left:max(6vw,20px)}}
+</style>
+<div class="rail" aria-hidden="true"><i id="depth"></i><span>[Schematic] depth reads as time</span></div>
+
+<style>
+.scrolly{position:relative;height:260vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.stick video,.stick img{position:absolute;inset:0;height:100%;object-fit:cover}
+</style>
+<style>
+#intro{position:relative;height:580vh}
+#intro .stick{background:var(--ink)}
+.env{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity}
+.env video{position:absolute;inset:0;height:100%;object-fit:cover;transform-origin:50% 45%;will-change:transform,filter}
+#e1{opacity:1}
+.glc{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.stick.gl .env{opacity:0!important}
+#intro .stick::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,21,22,.25),transparent 35%,rgba(11,21,22,.65))}
+.intro-copy{position:absolute;z-index:4;left:max(6vw,56px);right:max(6vw,20px);bottom:clamp(48px,10vh,120px)}
+.intro-copy h1{font-size:clamp(44px,8.5vw,128px)}
+.intro-copy p{font:400 clamp(16px,2vw,24px)/1.3 'IBM Plex Mono',monospace;margin:.6em 0 1.4em}
+.env-tag{position:absolute;z-index:4;left:max(6vw,56px);bottom:clamp(32px,8vh,72px);opacity:0;background:rgba(11,21,22,.75);padding:4px 8px}
+.enter{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;background:rgba(11,21,22,.6);padding:6px 10px;font-size:15px}
+.ink{position:absolute;inset:0;z-index:5;background:var(--ink);opacity:0;pointer-events:none}
+</style>
+<section class="scrolly" id="intro">
+  <div class="stick">
+    <div class="env" id="e1"><video src="media/bog_scrub.mp4" muted playsinline preload="auto" aria-label="Blender render: a slow camera move over an intact blanket bog, moved by scrolling"></video></div>
+    <div class="env" id="e2"><video src="media/hall_scrub.mp4" poster="media/server_hall.jpg" muted playsinline preload="auto" aria-label="Mock-up: a slow walk down a data centre server hall, moved by scrolling"></video></div>
+    <div class="env" id="e3"><video src="media/bog_callouts.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="tag l env-tag" id="t1">[Render] bog intact, Blender</div>
+    <div class="tag l env-tag" id="t2">[Mock-up] server hall, three.js</div>
+    <div class="tag l enter" id="enterTag">[Scroll] enter the archive</div>
+    <div class="intro-copy" id="introCopy">
+      <h1>Extracted Archives</h1>
+      <p>the bog and the server, two records of extraction</p>
+      <div class="tag l">[Scroll] read the archive</div>
+    </div>
+    <div class="ink" id="ink"></div>
+  </div>
+</section>
+
+<style>
+.brief{font-size:clamp(20px,2.2vw,28px);line-height:1.45;max-width:30em;margin:clamp(32px,5vw,64px) 0 0}
+.band h2{font-size:clamp(30px,4vw,48px);margin-bottom:clamp(20px,3vw,36px)}
+.speech{font-size:clamp(19px,1.7vw,23px);line-height:1.5;max-width:34em;margin:0 0 clamp(24px,3vw,40px)}
+.over{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.over>video,.over>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over::before{content:"";position:absolute;inset:0;z-index:1}
+.over.peat::before{background:linear-gradient(90deg,rgba(15,52,54,.93),rgba(15,52,54,.7) 50%,rgba(15,52,54,.2))}
+.over.night::before{background:linear-gradient(90deg,rgba(20,38,41,.88),rgba(20,38,41,.55) 55%,rgba(20,38,41,.2))}
+.over.pos{align-items:center}
+.over.pos::before{background:rgba(20,38,41,.82)}
+.over .wrap{position:relative;z-index:2;width:100%}
+.over .speech{margin-bottom:0;color:var(--paper)}
+.over .src-tag{margin-top:14px;color:var(--rule)}
+.fig-svg{width:100%;height:auto;display:block}
+.mapwrap{max-width:900px}
+.fig-tag{margin-top:14px}
+</style>
+
+<section class="band over peat" id="intro-bog">
+  <video src="media/bog_callouts.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender render of the intact bog with species callouts: downy birch, pine, purple moor-grass, bog moss, ling heather, bog cotton"></video>
+  <div class="wrap">
+    <h2>Introduction</h2>
+    <p class="speech">The project is situated in two typologies: Ireland’s bogs and data centres, which are two environments steeped in extraction. In the domed raised bogs of the Midlands and the blanket bogs of the west coast and mountains, the ground is open, wet and quiet, with sphagnum moss soaking up the rain under bog cotton, heather and purple moor-grass. Because the peatland stays waterlogged, its plants never fully rot, so each year is laid down as a thin layer of peat, creating a slow record of the land.</p>
+    <div class="tag src-tag">[Render] bog intact, Oweninny, Co. Mayo, Blender</div>
+  </div>
+</section>
+
+<section class="band over night" id="intro-dc">
+  <video src="media/server_hall.mp4" poster="media/server_hall.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Mock-up: a slow walk down a data centre server hall"></video>
+  <div class="wrap">
+    <h2>The data centre equivalent</h2>
+    <p class="speech">On the edges of Dublin, where most of Ireland’s data centres sit along the fibre network, the ground is sealed under long, windowless sheds that hum day and night. Inside, cooled air is pushed through rows of servers to carry their heat away, and the record of the present is kept only as long as the power keeps running. I’m tracing how each archive grew from a small scale to a large one, and where the two meet. From there, I speculate two futures: one of extraction, and one of balance.</p>
+    <div class="tag l src-tag">[Mock-up] server hall, three.js</div>
+  </div>
+</section>
+
+<style>
+.brief-band{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
+.brief-band video{position:absolute;inset:0;height:100%;object-fit:cover}
+.brief-band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(15,52,54,.75),rgba(15,52,54,0) 35%)}
+.brief-band .wrap{position:relative;z-index:2;width:100%}
+.brief-band .brief{margin-top:0;color:var(--paper)}
+.brief-band .src-tag{position:absolute;z-index:2;right:max(6vw,20px);bottom:24px;color:var(--rule)}
+</style>
+<section class="band brief-band">
+  <video src="media/two_archives.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender renders: the intact bog, then the bog with its species labelled, a glitch into data centre servers, then the servers with their cooling labelled"></video>
+  <div class="wrap">
+  <h2>Two archives</h2>
+  </div>
+  <div class="tag src-tag">[Render] bog intact and data centre servers, Blender</div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>System diagram</h2>
+  <p class="speech">This diagram shows the project itself. Two archives go in: the bog, with its pollen, artifacts and metals, and the server, with its data, power and permits. Extraction runs through both in different methods: peat is harvested with land records lost, land and resources are extracted for data centres, and our data is “extracted in theory” within the servers. I read both archives through GIS mapping, policy analysis and sourced records. Eight outcomes come out, from the narrative map to the archive receipts, and they lead to two futures: balance, where the bog records again, and extract, where the bog stays milled and server draw keeps rising.</p>
+  __DIAG__
+  <div class="tag fig-tag">[Schematic] how the project reads the bog and the server</div>
+</div></section>
+
+<section class="band over night pos" id="positioning">
+  <video src="media/servers.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Blender render: data centre server racks in elevation, behind the positioning map"></video>
+  <div class="wrap">
+  <h2>Positioning</h2>
+  <p class="speech">This diagram shows where the project sits between its two closest precedents, by mode of design and mode of computation. The Last Ahwari inspires the narrative map, which informs the speculative render and then the future archives. Computational Compost pushes the render toward physical computing.</p>
+  <div class="mapwrap">__MAP__</div>
+  <div class="tag fig-tag">[Schematic] redrawn from the final review deck</div>
+</div>
+</section>
+
+__STORY__
+
+<section class="band over peat" id="extraction">
+  <img src="media/servers_into_bog.jpg" alt="Blender render: server racks dissolving down into the bog" loading="lazy">
+  <div class="wrap">
+    <h2>Extraction</h2>
+    <p class="speech">The bog holds thousands of years of climate and human life in its layers, and peat cutting has removed part of that record. The data centre holds the records of the present, but it needs constant power and cooling. I’m working across national, county and local scales. The communities around both industries give the project its context.</p>
+    <div class="tag src-tag">[Render] servers into bog, Blender</div>
+  </div>
+</section>
+
+<style>
+.walk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.walk .steps{padding:10vh 0 30vh}
+.walk .step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .3s linear}
+.walk .step.on{opacity:1}
+.walk .step h3{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.6vw,36px);margin:0 0 16px}
+.walk .step p{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5}
+.walk .step a{color:var(--lime);text-underline-offset:3px}
+.walk .step .tag{margin-top:12px}
+.walk .panel{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.walk .frame{position:relative;width:100%;aspect-ratio:900/860;background:var(--ink);outline:1px solid rgba(244,244,241,.2)}
+.walk .wm{position:absolute;inset:0;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.walk .wm.on{pointer-events:auto}
+.walk .wm.tl{overflow:hidden}
+.walk .wm.tl iframe,.tl-inl iframe{position:absolute;left:0;top:0;width:900px;height:860px;border:0;transform-origin:0 0;background:var(--ink)}
+.tl-inl{position:relative;aspect-ratio:900/860;overflow:hidden}
+.walk .wm.on{opacity:1}
+.walk .wm img,.walk .wm video{width:100%;height:100%;object-fit:contain}
+.walk .inl{display:none}
+@media(max-width:900px){.walk{grid-template-columns:1fr}.walk .panel{display:none}.walk .step{min-height:auto;opacity:1;padding:28px 0}.walk .inl{display:block;margin-bottom:16px;background:var(--ink)}.walk .steps{padding:0}}
+</style>
+<section class="band" id="prototypes"><div class="wrap" style="max-width:1400px">
+  <h2>Prototypes</h2>
+  <div class="walk">
+    <div class="steps">
+      <div class="step" data-m="1"><div class="inl tl-inl"><iframe src="media/timeline/index.html" title="Extraction and balance timeline, scroll sideways" loading="lazy"></iframe></div>
+        <h3>Archive timeline</h3>
+        <p>This is the timeline in section, from the bog forming to the two possible futures. Archive photos are linked to their rough dates on the timeline: hand cutting, Portarlington power station in 1950, the drains at Clara, and data centre campuses today. Below the photos is a ground section drawn in code, with depth in metres. The two futures are still to be detailed. Drag the timeline sideways to move through it. <a href="https://meganlynnesm.github.io/extraction-futures/timeline.html" target="_blank" rel="noopener">Open the prototype</a></p>
+        <div class="tag">[Prototype] horizontal timeline, p5.js</div></div>
+      <div class="step" data-m="2"><img class="inl" src="media/receipts.jpg" alt="" loading="lazy">
+        <h3>Archive receipts</h3>
+        <p>The bog and the data centre each print a receipt of what they keep, layer by layer. Anyone can read the bog, because its record is available through research. Not everyone can read the permitted data centre sites and the data they hold, so their receipt reads “Contents: not disclosed”.</p>
+        <div class="tag">[Prototype] receipt printer</div></div>
+      <div class="step" data-m="3"><video class="inl" src="media/pm_section.mp4" poster="media/pm_section.jpg" muted loop playsinline autoplay preload="none" aria-label="Planetary Media film: the bog in section, its archive items revealed layer by layer"></video>
+        <h3>Vertical section</h3>
+        <p>This explores the timeline and speculative futures in section: starting with an untouched bog, its archive, its extraction, the splitting of futures, and looping back to the beginning.</p>
+        <div class="tag">[Film] Planetary Media, bog section, Blender</div></div>
+      <div class="step" data-m="4"><video class="inl" src="media/elements.mp4" poster="media/elements.jpg" muted loop playsinline autoplay preload="none" aria-label="The element tiles move from the periodic table into the ring diagram that links each element to its source, and back"></video>
+        <h3>Shared elements</h3>
+        <p>This asks what each archive is made of. The periodic table marks only sourced elements: ink for elements in Irish bog records, slate for elements built into servers. Copper, silver, tin, antimony and cobalt appear in both. It builds on the metals chart from Liffey Head Bog. The table then opens into rings that join each element to where it was found and what it is built into.</p>
+        <div class="tag">[Rosca et al. 2018; CEDaCI 2019, 2020; USGS]</div></div>
+    </div>
+    <div class="panel"><div class="frame">
+      <div class="wm tl on"><iframe src="media/timeline/index.html" title="Extraction and balance timeline, drag sideways" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="wm"><img src="media/receipts.jpg" alt="" loading="lazy"></div>
+      <div class="wm"><video src="media/pm_section.mp4" poster="media/pm_section.jpg" muted loop playsinline preload="metadata" aria-label="Planetary Media film: the bog in section, its archive items revealed layer by layer"></video></div>
+      <div class="wm"><video src="media/elements.mp4" poster="media/elements.jpg" muted loop playsinline preload="metadata" aria-label="The element tiles move from the periodic table into the ring diagram that links each element to its source, and back"></video></div>
+    </div></div>
+  </div>
+</div></section>
+
+<style>
+.archive{background:var(--paper);color:var(--ink)}
+.archive .tag{color:#5E6360}
+.gallery{display:flex;gap:clamp(20px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 20px;cursor:grab;scrollbar-color:#B9BCB8 transparent}
+.gallery.drag{cursor:grabbing;user-select:none;scroll-snap-type:none}
+.ga-card{flex:0 0 min(560px,82vw);margin:0;scroll-snap-align:start}
+.ga-im{aspect-ratio:16/10;background:var(--ink);overflow:hidden;outline:1px solid #B9BCB8}
+.ga-im img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.ga-card:hover .ga-im img{transform:scale(1.04)}
+.ga-card h3{font-family:'Slight Chance Mono','slight-chance-mono','Share Tech Mono',monospace;font-weight:400;text-transform:uppercase;font-size:clamp(20px,2vw,28px);margin:18px 0 10px}
+.ga-card p{margin:0 0 10px;font-size:18px;line-height:1.45}
+.ga-card a{display:inline-block;margin-top:10px;color:var(--ink);text-underline-offset:3px}
+.archive h2{color:var(--ink)}
+.archive .speech{color:var(--ink)}
+</style>
+<section class="band archive" id="prototype-archive"><div class="wrap" style="max-width:1400px">
+  <h2>Prototype archive</h2>
+  <p class="speech">Earlier prototypes that fed into the project. Scroll or drag sideways.</p>
+  <div class="gallery" id="gallery">
+    <figure class="ga-card"><div class="ga-im"><img src="media/p_contested.jpg" alt="Contested ground" loading="lazy"></div>
+      <figcaption><h3>Contested ground</h3><p>My first prototype was policy-based. It mapped where data centres are, which sites have been contested, and what trends appear. I don’t think it was the best use of the data, and it pushed me toward the archive framing.</p><div class="tag">[Prototype] web map</div><a href="https://meganlynnesm.github.io/ie-data-atlas/story" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/g_narrative.jpg" alt="Narrative map" loading="lazy"></div>
+      <figcaption><h3>Narrative map</h3><p>A story map of Ireland from 10,000 years ago to 2026, in three parts: the bog as archive and extraction, the data centre as archive and extraction, and the same ground where the two meet.</p><div class="tag">[Prototype] story map, Mapbox</div><a href="https://meganlynnesm.github.io/extraction-futures/narrative.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/dc_campuses.jpg" alt="Data centre matrix" loading="lazy"></div>
+      <figcaption><h3>Data centre matrix</h3><p>The building footprints of data centre campuses across the island of Ireland, taken from OpenStreetMap and drawn at a common scale, ordered by roof area.</p><div class="tag">[OpenStreetMap via Overpass, ODbL, Nov 2026]</div><a href="https://meganlynnesm.github.io/extraction-futures/matrix.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/news.jpg" alt="In the headlines" loading="lazy"></div>
+      <figcaption><h3>In the headlines</h3><p>A web archive of news headlines on both industries, across Ireland and Northern Ireland, saved as a dated snapshot. It tracks how the public story of peat and data centres has changed over time.</p><div class="tag">[78 news headlines: RTÉ, Irish Times, Irish Examiner, DAERA and others]</div><a href="https://meganlynnesm.github.io/extraction-futures/headlines.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+    <figure class="ga-card"><div class="ga-im"><img src="media/s_pollen.jpg" alt="Three records the bog keeps" loading="lazy"></div>
+      <figcaption><h3>Three records the bog keeps</h3><p>One record from each part of the archive: a nature record (pollen), an industrial record (coal soot) and a human record (buried farms). Each is drawn from Irish data.</p><div class="tag">[Molloy and O’Connell 2020]</div><a href="https://meganlynnesm.github.io/extraction-futures/pages/bog-archive-three-records.html" target="_blank" rel="noopener">Open the prototype</a></figcaption></figure>
+  </div>
+</div></section>
+
+<style>footer{padding:28px max(6vw,20px) 40px max(6vw,56px)}</style>
+<footer class="tag">Extracted Archives, CDP colloquium final review</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('video')].filter(v=>!v.closest('#intro'));
+if(reduce){vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
+else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
+  vids.forEach(v=>io.observe(v));
+}
+const depth=document.getElementById('depth');
+// prototypes walk-through: the step nearest the middle of the screen is shown in the panel
+const wSteps=[...document.querySelectorAll('.walk .step')],wMed=[...document.querySelectorAll('.walk .wm')];let wCur=-1;
+{const g=document.getElementById('gallery');let d=null;g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;g.classList.remove('drag')});}
+function fitTl(){document.querySelectorAll('.wm.tl,.tl-inl').forEach(b=>{const f=b.querySelector('iframe');const s=b.clientWidth/900;f.style.transform=`scale(${s})`})}
+addEventListener('resize',fitTl);requestAnimationFrame(fitTl);
+function walkTick(){let best=0,bd=1e9;wSteps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=i}});
+  if(best===wCur)return;wCur=best;wSteps.forEach((s,i)=>s.classList.toggle('on',i===best));
+  wMed.forEach((m,i)=>{m.classList.toggle('on',i===best);const v=m.querySelector('video');if(v){if(i===best&&!reduce){const q=v.play();if(q)q.catch(()=>{})}else v.pause()}})}
+const steps={
+  futures:[[0,'[Mock-up] server hall, three.js','Two futures','The server keeps our data, and draws on power and water to do it.'],
+           [0.36,'[Render] extract','Extract','The servers sink into the bog: the bog stays milled and the server draw keeps rising.'],
+           [0.7,'[Render] balance','Balance','The bog records again, with data centres on their own renewable supply.']]
+};
+const secs=[null,document.getElementById('futures')];
+function prog(s){const r=s.getBoundingClientRect();const h=s.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))}
+function set(id,p){
+  const s=document.getElementById(id);
+  s.querySelectorAll('.layer').forEach(l=>{const a=+l.dataset.from,b=+l.dataset.to;const o=Math.min(1,Math.max(0,(p-a)/(b-a)));l.style.opacity=o;if(l.tagName==='VIDEO'&&o>0&&l.paused&&!reduce){const q=l.play();if(q)q.catch(()=>{})}});
+  let cur=steps[id][0];for(const st of steps[id])if(p>=st[0])cur=st;
+  const pre='fut';
+  const t=document.getElementById(pre+'Tag');if(t.textContent!==cur[1]){t.textContent=cur[1];document.getElementById(pre+'Title').textContent=cur[2];document.getElementById(pre+'Text').textContent=cur[3]}
+}
+function tick(){
+  const d=document.documentElement;const total=d.scrollHeight-innerHeight;
+  depth.style.top=(total>0?scrollY/total:0)*(innerHeight-2)+'px';
+  walkTick();
+}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',tick);tick();
+}
+</script>
+</body>
+</html>
