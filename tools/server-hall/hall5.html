@@ -1,0 +1,154 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#b4b9b3;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+
+const Q=new URLSearchParams(location.search);
+const W=+(Q.get('w')||960), H=Math.round(W*9/16);
+// slow walk: 8 racks (4.96 m) in 8 s. Every repeating element has a period that divides 8 racks, so the loop is seamless.
+const LOOP=8, SP=0.62, MOVE=8, N=72, PRE=10;
+const P={mist:0xb4b9b3, cotton:0xe2e1e3, heather:0x7a5f78, heatherD:0x5a4458, heatherL:0x9a7f98, moss:0x7e8755, mossL:0x98a262, peat:0x4f4440, lime:0xC2EC5A};
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.82;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101312);
+scene.fog=new THREE.Fog(0x101312,9,46);
+const cam=new THREE.PerspectiveCamera(64,W/H,0.05,90);
+const rnd=s=>{let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const TL=new THREE.TextureLoader();
+function T(name,rep,srgb){const t=TL.load('tx/'+name);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(rep)t.repeat.set(...rep);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function set(base,rep,o={}){ // PBR set from ambientCG (CC0)
+  const m={normalMap:T(base+'_n.jpg',rep),roughnessMap:T(base+'_r.jpg',rep),...o};
+  return new THREE.MeshStandardMaterial(m);
+}
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const L0=-N*SP, LEN=(N+PRE)*SP, ZC=(PRE*SP+L0)/2;
+const dm=new THREE.Object3D();
+const add=(g,m,x,y,z,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);scene.add(o);return o};
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const C=(r,l,s=12)=>new THREE.CylinderGeometry(r,r,l,s);
+
+// ---------- materials ----------
+const steel=set('brushed',[1,1],{color:0xc9ccc8,metalness:1,roughness:.45,map:T('brushed_c.jpg',[1,1],true)});
+const steelLong=set('brushed',[1,LEN/SP],{color:0xc9ccc8,metalness:1,roughness:.5});
+const paint=(c,rep=[1,1])=>set('paint',rep,{color:c,metalness:.15,roughness:.75});
+const RH=2.45, RD=1.1, AX=1.05;
+// server units behind the perforated door
+const units=ctex(256,1024,(g)=>{g.fillStyle='#0b0d0d';g.fillRect(0,0,256,1024);
+  for(let u=0;u<44;u++){const y=24+u*22,k=rnd(u*3.1);
+    g.fillStyle=k<.12?'#0c0f0f':(k<.55?'#1a1f1f':'#222827');g.fillRect(12,y,232,20);
+    g.fillStyle='#080a0a';for(let x=18;x<160;x+=5)g.fillRect(x,y+3,2,14);
+    g.fillStyle='#39413f';g.fillRect(180,y+4,52,12);
+    if(rnd(u*7.7)<.45){g.strokeStyle='rgba(122,95,120,.9)';g.lineWidth=2;g.beginPath();g.moveTo(190,y+10);g.quadraticCurveTo(214,y+34,238,y+46);g.stroke();}}});
+const unitMat=new THREE.MeshStandardMaterial({map:units,roughness:.55,metalness:.4});
+const DR=[5,22];const doorMat=set('door',DR,{map:T('door_c.jpg',DR,true),alphaMap:T('door_a.png',DR),alphaTest:.5,
+  color:0x2c3231,metalness:.7,roughness:.6,envMapIntensity:.5,side:THREE.DoubleSide});
+const bodyMat=paint(0x161a1a);
+const frameMat=paint(0x22282a);
+const stripMat=new THREE.MeshBasicMaterial({color:new THREE.Color(P.lime).multiplyScalar(1.3),fog:true});
+
+// ---------- racks ----------
+for(const s of [-1,1]){
+  const ry=s<0?Math.PI/2:-Math.PI/2, fx=s*AX; // front face plane
+  for(let i=-PRE;i<N;i++){
+    const z=-i*SP;
+    add(B(RD,RH,0.6),bodyMat,s*(AX+RD/2),RH/2,z);
+    add(new THREE.PlaneGeometry(0.56,RH-0.08),unitMat,fx+s*-0.0,RH/2,z,0,ry); // server faces
+    add(new THREE.PlaneGeometry(0.5,RH-0.16),doorMat,fx-s*0.045,RH/2,z,0,ry); // perforated door, 4.5 cm proud
+    add(B(0.05,RH,0.04),frameMat,fx-s*0.025,RH/2,z+0.29);add(B(0.05,RH,0.04),frameMat,fx-s*0.025,RH/2,z-0.29);
+    add(B(0.05,0.06,0.6),frameMat,fx-s*0.025,RH-0.03,z);add(B(0.05,0.06,0.6),frameMat,fx-s*0.025,0.03,z);
+    add(B(0.02,0.18,0.02),steel,fx-s*0.075,1.25,z+(s<0?-0.2:0.2)); // handle
+    if(((i%2)+2)%2===0)add(B(0.012,RH*0.9,0.012),stripMat,fx-s*0.052,RH/2,z+0.27);
+  }
+  // moss beam with brackets, heather posts
+  add(B(0.22,0.26,LEN),paint(P.moss,[1,LEN/2]),s*(AX+0.08),RH+0.45,ZC);
+  for(let i=-PRE;i<N;i+=4)add(B(0.26,0.3,0.26),paint(P.mossL),s*(AX+0.08),RH+0.18,-i*SP);
+  for(let i=-PRE;i<N;i+=8)add(B(0.12,2.6,0.12),paint(P.heather),s*(AX+0.08),RH+1.85,-i*SP+0.3);
+  // open ladder tray with heather cables
+  const tx=s*(AX+0.45);
+  add(B(0.03,0.1,LEN),steelLong,tx-0.5,3.58,ZC);add(B(0.03,0.1,LEN),steelLong,tx+0.5,3.58,ZC);
+  const rungs=new THREE.InstancedMesh(B(1.0,0.025,0.04),steel,Math.ceil(LEN/(SP/2)));
+  for(let r=0;r<rungs.count;r++){dm.position.set(tx,3.54,PRE*SP-r*SP/2);dm.updateMatrix();rungs.setMatrixAt(r,dm.matrix)}scene.add(rungs);
+  for(let k=0;k<14;k++)add(C(0.03,LEN,8),paint([P.heatherD,P.heather,P.heatherL][k%3]),tx-0.45+k*0.068,3.6+(k%2)*0.045,ZC,Math.PI/2);
+  add(B(0.8,0.04,LEN),steelLong,s*(AX+1.6),4.25,ZC);
+  for(let k=0;k<10;k++)add(C(0.022,LEN,6),paint(P.cotton),s*(AX+1.6)-0.35+k*0.075,4.3,ZC,Math.PI/2);
+  for(let i=-PRE;i<N;i+=4){add(B(0.03,1.2,0.03),steel,tx,4.15,-i*SP);add(B(0.03,0.9,0.03),steel,s*(AX+1.6),4.7,-i*SP);}
+}
+// LEDs sit between the server faces and the door, so the door holes break them up
+const LED_PER=60, ledCount=2*(N+PRE)*LED_PER;
+const leds=new THREE.InstancedMesh(new THREE.PlaneGeometry(0.016,0.01),new THREE.MeshBasicMaterial({color:0xffffff,fog:true,toneMapped:false}),ledCount);
+const info=[];let li=0;
+for(const s of [-1,1])for(let i=-PRE;i<N;i++)for(let k=0;k<LED_PER;k++){
+  const row=Math.floor(k/6),u=Math.floor(rnd(row*7.3+(((i%MOVE)+MOVE)%MOVE)*0.37+s)*44),col=k%6;
+  const y=RH-0.04-(24+u*22+10)/1024*(RH-0.08), loc=0.22-col*0.028-(rnd(row*1.3+(((i%MOVE)+MOVE)%MOVE))<.35?0.24:0);
+  dm.position.set(s*AX-s*0.006,y,-i*SP+(s<0?-loc:loc));dm.rotation.set(0,s<0?Math.PI/2:-Math.PI/2,0);dm.updateMatrix();leds.setMatrixAt(li++,dm.matrix);
+  const key=(((i%MOVE)+MOVE)%MOVE)*1000+k+(s>0?50000:0);
+  info.push({f:1+Math.floor(rnd(key*1.7)*7),ph:rnd(key*3.9),c:rnd(key*5.1),duty:.3+rnd(key*9.2)*.6});
+}
+dm.rotation.set(0,0,0);
+scene.add(leds);
+
+// ---------- floor: glossy perforated tiles over a planar reflection ----------
+const refl=new Reflector(new THREE.PlaneGeometry(2*AX,LEN),{textureWidth:W,textureHeight:H,color:0x6f736f,clipBias:0.003});
+refl.rotation.x=-Math.PI/2;refl.position.set(0,-0.002,ZC);scene.add(refl);
+const fRep=[2*AX/SP,LEN/SP];
+const tileSeams=ctex(256,256,(g)=>{g.fillStyle='#fff';g.fillRect(0,0,256,256);g.fillStyle='#555';g.fillRect(0,0,256,4);g.fillRect(0,0,4,256)});
+tileSeams.wrapS=tileSeams.wrapT=THREE.RepeatWrapping;tileSeams.repeat.set(...fRep);
+const floorMat=set('floor',[fRep[0]*2,fRep[1]*2],{map:T('floor_c.jpg',[fRep[0]*2,fRep[1]*2],true),metalnessMap:T('floor_m.jpg',[fRep[0]*2,fRep[1]*2]),
+  aoMap:tileSeams,color:0xb9bab5,metalness:.6,roughness:.35,transparent:true,opacity:.82});
+const floor=add(new THREE.PlaneGeometry(2*AX,LEN),floorMat,0,0,ZC,-Math.PI/2);
+floor.geometry.setAttribute('uv2',floor.geometry.attributes.uv);
+// ---------- ceiling ----------
+const ceil=add(new THREE.PlaneGeometry(10,LEN),set('corr',[10,LEN/SP],{map:T('corr_c.jpg',[10,LEN/SP],true),color:0xd6d8d3,metalness:.6,roughness:.6,side:THREE.DoubleSide}),0,5.4,ZC,Math.PI/2);
+for(let i=-PRE;i<N;i+=4)add(B(9,0.14,0.1),steel,0,5.2,-i*SP);
+for(let i=-PRE;i<N;i+=8){const z=-i*SP-1.2;add(B(4.6,0.04,0.5),steel,0,4.05,z);
+  for(let k=0;k<6;k++)add(C(0.026,4.6,8),paint(k%2?P.heather:P.heatherD),0,4.0,z-0.2+k*0.08,0,0,Math.PI/2);}
+const duct=set('brushed',[3,LEN/SP],{color:P.cotton,metalness:.9,roughness:.35});
+add(C(0.34,LEN,28),duct,0,4.75,ZC,Math.PI/2);
+for(let i=-PRE;i<N;i+=2)add(new THREE.TorusGeometry(0.345,0.016,8,28),steel,0,4.75,-i*SP);
+add(C(0.055,LEN),paint(P.peat,[1,LEN/2]),0.75,4.45,ZC,Math.PI/2);
+add(C(0.045,LEN),paint(P.mossL,[1,LEN/2]),-0.8,4.5,ZC,Math.PI/2);
+for(let i=-PRE;i<N;i+=4){add(B(0.03,0.9,0.03),steel,0.75,4.85,-i*SP);add(B(0.03,0.85,0.03),steel,-0.8,4.9,-i*SP);}
+const lightMat=new THREE.MeshBasicMaterial({color:new THREE.Color(0xe6e9e2).multiplyScalar(1.05),fog:true});
+for(let i=-PRE;i<N;i+=4)for(const x of [-0.55,0.55]){add(B(0.09,0.03,2.0),lightMat,x,4.35,-i*SP-0.8);add(B(0.12,0.05,2.04),steel,x,4.38,-i*SP-0.8);add(B(0.025,0.75,0.025),steel,x,4.75,-i*SP-0.8);}
+const hazes=[];
+// ---------- light + reflections ----------
+scene.add(new THREE.HemisphereLight(0xe8ebe6,0x8f8a86,0.75));
+const dl=new THREE.DirectionalLight(0xffffff,0.5);dl.position.set(0,8,-2);scene.add(dl);
+for(let i=0;i<18;i++){const pl=new THREE.PointLight(0xeef2ea,3.2,9,1.6);pl.position.set(0,4.0,6-i*SP*4);scene.add(pl);} // spacing 4 racks, divides the loop
+// environment map captured from inside the hall, so metals reflect the hall itself
+const cubeRT=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType});
+const cubeCam=new THREE.CubeCamera(0.1,60,cubeRT);cubeCam.position.set(0,2.6,-12);scene.add(cubeCam);
+function captureEnv(){refl.visible=false;leds.visible=false;cubeCam.update(renderer,scene);refl.visible=true;leds.visible=true;
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromCubemap(cubeRT.texture).texture;scene.environmentIntensity=0.9;}
+// ---------- post ----------
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));
+const shimmer=new ShaderPass({uniforms:{tDiffuse:{value:null},p:{value:0}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:`uniform sampler2D tDiffuse;uniform float p;varying vec2 vUv;
+ void main(){vec2 uv=vUv;float m=smoothstep(.55,1.,uv.y);float T=6.2831853*p;
+  uv.x+=m*.0011*sin(uv.y*160.+T*3.)*sin(uv.x*60.-T*2.);uv.y+=m*.0008*sin(uv.x*120.+T*4.+uv.y*30.);
+  vec4 c=texture2D(tDiffuse,uv);c.rgb=mix(c.rgb,c.rgb*vec3(1.05,.98,.96)+vec3(.035,.018,.022),m*.75);gl_FragColor=c;}`});
+composer.addPass(shimmer);
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),0.22,0.4,0.95));
+composer.addPass(new OutputPass());
+const cL=new THREE.Color(P.lime).multiplyScalar(2.6),cW=new THREE.Color(P.cotton).multiplyScalar(2.1),cH=new THREE.Color(0xc9a8c6).multiplyScalar(1.7),cOff=new THREE.Color(0x1a201f);
+window.renderP=function(p){ // p in [0,1]; p=1 should equal p=0
+  cam.position.set(0,1.25,2.0-p*MOVE*SP);cam.lookAt(0,2.55,cam.position.z-10);
+  for(let n=0;n<ledCount;n++){const L=info[n];const on=((p*L.f+L.ph)%1)<L.duty;leds.setColorAt(n,on?(L.c<.68?cL:(L.c<.9?cW:cH)):cOff);}
+  leds.instanceColor.needsUpdate=true;
+  for(const h of hazes)h.t.offset.set(h.o.x+h.d*h.k*p+0.06*Math.sin(6.2831853*p*h.k),h.o.y+h.d*p*h.k);
+  shimmer.uniforms.p.value=p;composer.render();
+  return renderer.domElement.toDataURL('image/jpeg',0.93);
+};
+window.renderAt=t=>renderP((t%LOOP)/LOOP);
+THREE.DefaultLoadingManager.onLoad=()=>{captureEnv();window.ready=true};
+</script></body></html>
