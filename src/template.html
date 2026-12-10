@@ -217,7 +217,7 @@ __STORY__
 <section class="band maps" id="maps"><div class="wrap">
   <h2>Map series</h2>
   <div class="mapstage">
-    <ol class="mleg"><li class="mlg"><span class="sw" style="background:#6E9184"></span><span class="lt">WHAT THE LAND IS NOW</span><span class="ld">CORINE land cover, four classes</span><span class="ls">CORINE Land Cover 2018: EPA; UKCEH (OGL)</span></li><li class="mlg"><span class="sw" style="background:#0F3436"></span><span class="lt">DEEP PEAT SOILS</span><span class="ld">Mapped peat soils, hatched by type</span><span class="ls">Irish Peat Soils Map, Gilet et al. 2024, CC BY 4.0; NI peatland survey 1988</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">HOW THE POWER REACHES THEM</span><span class="ld">Transmission lines of 110 kV and over, 387 substations</span><span class="ls">OpenStreetMap contributors (ODbL), Dec 2026</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE WIND ENERGY SITS</span><span class="ld">302 wind farms; 88 centred on peat bog</span><span class="ls">OpenStreetMap (ODbL), Nov 2026; CORINE 2018</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE THE SERVERS SIT</span><span class="ld">35 data centre campuses, 27 in the Dublin inset</span><span class="ls">OpenStreetMap contributors (ODbL), Nov 2026</span></li><li class="mlg"><span class="sw" style="background:#1B1D1C"></span><span class="lt">WHERE THE SERVERS ARE CONTESTED</span><span class="ld">17 of 63 sites contested</span><span class="ls">Atlas of Data Centre Politics, Oct 2026; A03 checks, Nov 2026</span></li></ol>
+    <ol class="mleg"><li class="mlg"><span class="sw" style="background:#0F3436"></span><span class="lt">WHAT THE LAND IS NOW</span><span class="ld">CORINE land cover, four classes</span><span class="ls">CORINE Land Cover 2018: EPA; UKCEH (OGL)</span></li><li class="mlg"><span class="sw" style="background:#0F3436"></span><span class="lt">DEEP PEAT SOILS</span><span class="ld">Mapped peat soils, hatched by type</span><span class="ls">Irish Peat Soils Map, Gilet et al. 2024, CC BY 4.0; NI peatland survey 1988</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">HOW THE POWER REACHES THEM</span><span class="ld">Transmission lines of 110 kV and over, 387 substations</span><span class="ls">OpenStreetMap contributors (ODbL), Dec 2026</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE WIND ENERGY SITS</span><span class="ld">302 wind farms; 88 centred on peat bog</span><span class="ls">OpenStreetMap (ODbL), Nov 2026; CORINE 2018</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE THE SERVERS SIT</span><span class="ld">35 data centre campuses, 27 in the Dublin inset</span><span class="ls">OpenStreetMap contributors (ODbL), Nov 2026</span></li><li class="mlg"><span class="sw" style="background:#C2EC5A"></span><span class="lt">WHERE THE SERVERS ARE CONTESTED</span><span class="ld">17 of 63 sites contested</span><span class="ls">Atlas of Data Centre Politics, Oct 2026; A03 checks, Nov 2026</span></li></ol>
     <div class="mframe"><img class="ml" src="media/maps/m02.png" alt="What The Land Is Now map layer" loading="lazy"><img class="ml" src="media/maps/m01.png" alt="Deep Peat Soils map layer" loading="lazy"><img class="ml" src="media/maps/m04.png" alt="How The Power Reaches Them map layer" loading="lazy"><img class="ml" src="media/maps/m05.png" alt="Where Wind Energy Sits map layer" loading="lazy"><img class="ml" src="media/maps/m03.png" alt="Where The Servers Sit map layer" loading="lazy"><img class="ml" src="media/maps/m06.png" alt="Where The Servers Are Contested map layer" loading="lazy"></div>
   </div>
 </div></section>
@@ -287,7 +287,7 @@ img.ttl{display:inline-block!important;position:static!important;inset:auto!impo
 /* map series: layers stack one by one, then repeat */
 .maps{background:var(--paper);color:var(--ink);min-height:100svh;display:flex;align-items:center}
 .mapstage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);margin-top:clamp(16px,3vh,40px)}
-.mframe{grid-column:2;position:relative;height:min(78svh,920px);aspect-ratio:1300/1620}
+.mframe{grid-column:2;position:relative;height:min(78svh,920px);aspect-ratio:1300/1670}
 .mframe .ml{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
 .mframe .ml.on{opacity:1}.mframe .ml.dim{opacity:.32}
 .mleg{grid-column:1;justify-self:end;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;max-width:320px}
@@ -359,9 +359,9 @@ requestAnimationFrame(taTick);
 {
 const sec=document.getElementById('maps');
 if(sec){const ims=[...sec.querySelectorAll('.ml')],lis=[...sec.querySelectorAll('.mlg')];let k=-1,vis=false,tm=0;
- const STEP=2300,HOLD=4200;
- function show(n){ims.forEach((m,i)=>{m.classList.toggle('on',i<=n&&!(n>=1&&i===0));m.classList.toggle('dim',n>=1&&i===0)});lis.forEach((l,i)=>l.classList.toggle('on',i<=n))}
- function tick(){if(!vis)return;k++;if(k>=ims.length){k=-1;ims.forEach(m=>m.classList.remove('on','dim'));lis.forEach(l=>l.classList.remove('on'));tm=setTimeout(tick,900);return}
+ const STEP=3200,HOLD=3200;
+ function show(n){ims.forEach((m,i)=>m.classList.toggle('on',i===n));lis.forEach((l,i)=>l.classList.toggle('on',i===n))}
+ function tick(){if(!vis)return;k++;if(k>=ims.length){k=0;show(0);tm=setTimeout(tick,STEP);return}
   show(k);tm=setTimeout(tick,k===ims.length-1?HOLD:STEP)}
  new IntersectionObserver(es=>{for(const e of es){vis=e.isIntersecting;clearTimeout(tm);if(vis){k=-1;tick()}}},{threshold:.35}).observe(sec);
 }
