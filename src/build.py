@@ -1,6 +1,4 @@
-import html, json, os
-HERE = os.path.dirname(os.path.abspath(__file__))
-P = lambda n: os.path.join(HERE, n)
+import html, json
 E = html.escape
 COLS = ['the land', 'peat harvesting', 'data centres & infrastructure', 'where they entwine',
         'zoom in', 'communities', 'two futures', 'back to the archive']
@@ -63,11 +61,24 @@ for it in ITEMS[ITEMS_before:]:
     it['when'] = 'future' if it['label'] in ('extract', 'balance') else 'past to future'
 parts.append('<div class="sb-row tag" style="grid-row:5;grid-column:1">zoom in</div>')
 parts.append('<div class="sb-zoom tag" style="grid-row:5;grid-column:2 / 10">'
-             '<b>national</b><i></i><em>scale</em><i></i><b>county</b><i></i><em>scale</em><i></i>'
-             '<b>local</b><i></i><em>zoom back</em><i></i><b class="l">cycle begins again</b></div>')
+             '<em style="grid-column:2 / 4">scale</em><em style="grid-column:4 / 6">scale</em><em style="grid-column:6 / 8">zoom back</em>'
+             '<span class="zl"></span>'
+             '<b style="grid-column:1 / 3">national</b><b style="grid-column:3 / 5">county</b><b style="grid-column:5 / 7">local</b>'
+             '<b class="l" style="grid-column:8 / 9">cycle begins again</b></div>')
 parts.append('<div class="sb-row tag" style="grid-row:6;grid-column:1">outcome</div>')
 for c, name in enumerate(OUT):
     parts.append(f'<div class="sb-out tag" style="grid-row:6;grid-column:{c + 2}">{E(name)}</div>')
+
+# precedent pop-ups on the positioning map share the storyboard pop-up
+PREC = len(ITEMS)
+ITEMS.append({'img': 'media/prec_marsh.jpg', 'label': 'The Last Ahwari and Their 100 Buffaloes', 'kind': 'Precedent',
+              'col': 'Marsh Anthology', 'when': '',
+              'src': "Marsh Anthology, first page of the story (screenshot, 9 Dec 2026)",
+              'url': 'https://www.marshanthology.org/en/stories/the-last-ahwari'})
+ITEMS.append({'img': 'media/prec_compost.jpg', 'label': 'Computational Compost', 'kind': 'Precedent',
+              'col': 'Marina Otero Verzier with DIPC', 'when': '',
+              'src': 'Ars Electronica S+T+ARTS Prize 2025, honorary mention. Photo: Claudia Paredes',
+              'url': 'https://ars.electronica.art/starts-prize/?p=11559'})
 
 STORY = '''<style>
 .sb-scroll{overflow-x:auto;padding-bottom:8px;scrollbar-color:var(--rule) transparent}
@@ -89,10 +100,11 @@ STORY = '''<style>
 .sb-empty{width:100%}
 .sb-empty::before{content:"";display:block;aspect-ratio:400/150;outline:1px dashed rgba(244,244,241,.4)}
 .sb-empty .tag{display:block;margin-top:6px;font-size:11px}
-.sb-zoom{display:flex;align-items:center;gap:10px;padding:18px 0 4px;font-size:18px}
-.sb-zoom b{font-weight:400;color:var(--paper);white-space:nowrap}.sb-zoom b.l{color:var(--lime)}
-.sb-zoom em{font-style:normal;white-space:nowrap}
-.sb-zoom i{flex:1;height:1px;background:var(--rule);opacity:.6}
+.sb-zoom{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:auto auto;column-gap:12px;row-gap:4px;padding:14px 0 4px;position:relative;align-items:center}
+.sb-zoom em{grid-row:2;align-self:center;justify-self:center;font-style:normal;font-size:12px;line-height:1;color:var(--rule);white-space:nowrap;position:relative;z-index:1;transform:translateY(-12px)}
+.sb-zoom .zl{grid-row:2;grid-column:1 / -1;height:1px;background:var(--rule);opacity:.6}
+.sb-zoom b{grid-row:2;justify-self:center;font-weight:400;font-size:18px;color:var(--paper);white-space:nowrap;background:var(--ink);padding:0 10px;position:relative}
+.sb-zoom b.l{color:var(--lime);white-space:normal;text-align:center;line-height:1.15;padding:0 6px}
 .sb-out{color:var(--paper);padding-top:6px}
 #pop{position:fixed;z-index:50;width:min(380px,calc(100vw - 24px));background:var(--ink);outline:1px solid var(--lime);box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .15s linear,transform .15s ease}
 #pop.show{opacity:1;pointer-events:auto;transform:none}
@@ -105,11 +117,10 @@ STORY = '''<style>
 </style>
 <section class="band"><div class="wrap" style="max-width:1400px">
   <h2>Storyboard</h2>
-  <p class="speech">The storyboard reads left to right as the sequence of the project, and top to bottom as past, present and future. It moves from the land, to peat harvesting, to data centres and the first landing cable, to where the two entwine. Then it zooms into both as archives, looks at the communities, and ends with the two futures, extraction and balance, before cycling back to the archive. The bottom row names the outcome for each step, from the narrative map to the archive receipts.</p>
+  <p class="speech">Left to right, the sequence. Top to bottom, past, present and future.</p>
   <div class="sb-scroll"><div class="sb" id="sb">
 ''' + '\n'.join(parts) + '''
   </div></div>
-  <div class="tag sb-hint">[Hover or tap] each image opens with its source and link</div>
 </div></section>
 <div id="pop" role="dialog" aria-live="polite" aria-label="Image source"><img id="popImg" alt=""><div class="b"><h3 id="popLabel"></h3><p id="popSrc"></p><div class="tag l" id="popKind" style="margin-top:8px"></div></div></div>
 <script>window.SB=''' + json.dumps(ITEMS, ensure_ascii=False) + ''';</script>'''
@@ -118,6 +129,7 @@ SBJS = r'''
 {
 const pop=document.getElementById('pop'),pImg=document.getElementById('popImg'),pK=document.getElementById('popKind'),pL=document.getElementById('popLabel'),pS=document.getElementById('popSrc');
 let cur=null,hideT=0;
+pImg.addEventListener('load',()=>{if(cur)place(cur)});
 function place(el){
   const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,m=12;
   let x=r.right+m;if(x+w>innerWidth-m)x=r.left-w-m;if(x<m)x=Math.max(m,Math.min(innerWidth-w-m,r.left+r.width/2-w/2));
@@ -129,7 +141,7 @@ function show(el){
   clearTimeout(hideT);const it=SB[+el.dataset.i];
   if(cur&&cur!==el)cur.classList.remove('on');cur=el;el.classList.add('on');
   pImg.src=it.img;pImg.alt=it.label;
-  pK.textContent='['+it.kind+'] '+it.col+(it.when?', '+it.when:'');
+  pK.textContent=it.col+(it.when?', '+it.when:'');
   pL.textContent=it.label;
   pS.textContent='';
   if(it.url){pS.append('Source: ');const a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener';a.textContent=it.src;pS.append(a)}
@@ -137,7 +149,7 @@ function show(el){
   pop.classList.add('show');place(el);
 }
 function hide(now){clearTimeout(hideT);hideT=setTimeout(()=>{pop.classList.remove('show');if(cur){cur.classList.remove('on');cur=null}},now?0:220)}
-document.querySelectorAll('.sb-cell').forEach(el=>{
+document.querySelectorAll('.sb-cell,.pcell').forEach(el=>{
   el.addEventListener('mouseenter',()=>show(el));
   el.addEventListener('mouseleave',()=>hide());
   el.addEventListener('focus',()=>show(el));
@@ -148,7 +160,7 @@ pop.addEventListener('mouseenter',()=>clearTimeout(hideT));
 pop.addEventListener('mouseleave',()=>hide());
 pop.addEventListener('focusout',e=>{if(!pop.contains(e.relatedTarget)&&e.relatedTarget!==cur)hide()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){const c=cur;hide(true);c.focus()}});
-document.addEventListener('pointerdown',e=>{if(cur&&!pop.contains(e.target)&&!e.target.closest('.sb-cell'))hide(true)});
+document.addEventListener('pointerdown',e=>{if(cur&&!pop.contains(e.target)&&!e.target.closest('.sb-cell,.pcell'))hide(true)});
 addEventListener('scroll',()=>{if(cur&&pop.classList.contains('show'))place(cur)},{passive:true});
 document.querySelector('.sb-scroll').addEventListener('scroll',()=>{if(cur)place(cur)},{passive:true});
 }
@@ -269,16 +281,23 @@ window.introTick=function(){
   TG.forEach((el,i)=>{const t=TAG[i];el.style.opacity=Math.min(seg(p,t[0],t[0]+0.03),1-seg(p,t[1]-0.03,t[1]))});
   copy.style.opacity=1-seg(p,0.03,0.11);copy.style.transform=`translateY(${-seg(p,0.03,0.11)*30}px)`;
   enter.style.opacity=Math.min(seg(p,0.74,0.78),1-seg(p,0.93,0.97));
+  // once the enter glitch starts on the way down, carry straight on to the introduction
+  if(p>0.86&&p<0.99&&!window.__entering&&p>(window.__lastP||0)){window.__entering=true;const t=document.getElementById('intro-bog');const hold=e=>e.preventDefault();addEventListener('wheel',hold,{passive:false});addEventListener('touchmove',hold,{passive:false});window.scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:reduce?'auto':'smooth'});setTimeout(()=>{removeEventListener('wheel',hold);removeEventListener('touchmove',hold);const r=t.getBoundingClientRect().top;if(Math.abs(r)>2&&Math.abs(r)<innerHeight*0.7)window.scrollTo({top:r+scrollY,behavior:'auto'})},1100)}
+  if(p<0.8)window.__entering=false;
+  window.__lastP=p;
   if(ok&&visible&&!raf)raf=requestAnimationFrame(draw);
 };
 }
 '''
 
+import os
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = lambda f: os.path.join(HERE, f)
 t = open(P('template.html')).read()
-t = t.replace('__DIAG__', open(P('diag.svg.txt')).read()).replace('__MAP__', open(P('map.svg.txt')).read())
+t = t.replace('__DIAG__', open(P('diag.svg.txt')).read()).replace('__MAP__', open(P('map.svg.txt')).read().replace('__P0__',str(PREC)).replace('__P1__',str(PREC+1)))
 t = t.replace('__STORY__', STORY)
 # hook the new script blocks into the page script
 t = t.replace('<script>\n{\nconst reduce=', '<script>' + INTROJS + SBJS + '\n{\nconst reduce=')
 t = t.replace("  walkTick();\n}", "  introTick();walkTick();\n}")
-open(os.path.join(HERE, '..', 'index.html'), 'w').write(t)  # the page is built into the repo root
+open(P('../index.html'), 'w').write(t)
 print('items', len(ITEMS))
