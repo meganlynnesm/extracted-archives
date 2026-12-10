@@ -351,7 +351,8 @@ let prog,U={},texB,texS,texC,ok=false;
 if(gl){
   const vs=`attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
   const fs=`precision highp float;varying vec2 v;
-  uniform sampler2D tA,tB;uniform float m,g,t,za,zb,ia,ib,aA,aB,ka,kb;uniform vec2 res;
+  uniform sampler2D tA,tB;uniform float m,g,t,za,zb,ia,ib,aA,aB,ka,kb,ga,gb;uniform vec2 res;
+  float gr(vec2 p){return fract(sin(dot(p+fract(t*7.13)*91.7,vec2(12.9898,78.233)))*43758.5453)-.5;}
   const vec3 PEAT=vec3(.059,.204,.212);
   vec3 tint(vec3 c,float x){float a=x<.5?mix(.93,.7,x/.5):mix(.7,.2,(x-.5)/.5);return mix(c,PEAT,a);}
   const vec3 INK=vec3(.106,.114,.110);
@@ -359,9 +360,10 @@ if(gl){
   vec2 cover(vec2 uv,float asp,float z){float r=res.x/res.y;vec2 s=r>asp?vec2(1.,asp/r):vec2(r/asp,1.);return (uv-vec2(.5,.55))*s/z+vec2(.5,.55);}
   vec3 SA(vec2 uv){if(ia>.5)return INK;vec3 c=texture2D(tA,clamp(cover(uv,aA,za),.001,.999)).rgb;return ka>.5?tint(c,uv.x):c;}
   vec3 SB(vec2 uv){if(ib>.5)return INK;vec3 c=texture2D(tB,clamp(cover(uv,aB,zb),.001,.999)).rgb;return kb>.5?tint(c,uv.x):c;}
+  vec3 grain(vec3 c,float k){return k>.001?c*(1.+gr(floor(gl_FragCoord.xy/1.5))*.16*k)+gr(gl_FragCoord.yx)*.035*k:c;} // fine monochrome grain on the server hall, to sit with the bog
   void main(){
-    vec2 uv=v;
-    if(g<.001){gl_FragColor=vec4(mix(SA(uv),SB(uv),m),1.);return;}
+    vec2 uv=v;float gk=mix(ga,gb,m);
+    if(g<.001){gl_FragColor=vec4(grain(mix(SA(uv),SB(uv),m),gk),1.);return;}
     float tt=floor(t*12.)/12.;
     float rows=mix(14.,70.,h(vec2(tt,1.)));
     float row=floor(uv.y*rows);
@@ -381,14 +383,14 @@ if(gl){
     vec3 tint=h(vec2(row,tt+9.))>.5?vec3(.76,.925,.353):vec3(.79,.66,.78);
     c=mix(c,dot(c,vec3(.333))*tint*1.5,band*g*.5);
     c*=1.-.04*g*step(.5,fract(gl_FragCoord.y/3.));
-    gl_FragColor=vec4(c,1.);
+    gl_FragColor=vec4(grain(c,gk),1.);
   }`;
   const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
   try{
     prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ['tA','tB','m','g','t','za','zb','ia','ib','aA','aB','ka','kb','res'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+    ['tA','tB','m','g','t','za','zb','ia','ib','aA','aB','ka','kb','ga','gb','res'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
     const mk=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([27,29,28,255]));return t};
     texB=mk();texS=mk();texC=mk();gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
     stick.insertBefore(cv,stick.querySelector('.env-tag'));stick.classList.add('gl');ok=true;
@@ -418,7 +420,7 @@ function draw(now){
   const asp=k=>{const v=vid[k];return v&&v.videoWidth?v.videoWidth/v.videoHeight:16/9};
   gl.uniform1f(U.m,reduce?Math.round(s.m):s.m);gl.uniform1f(U.g,g);gl.uniform1f(U.t,now/1000);
   gl.uniform1f(U.za,reduce?1:zoom(s.A,S));gl.uniform1f(U.zb,reduce?1:zoom(s.B,S));
-  gl.uniform1f(U.ia,s.A==='ink'?1:0);gl.uniform1f(U.ib,s.B==='ink'?1:0);gl.uniform1f(U.ka,s.A==='cal'?1:0);gl.uniform1f(U.kb,s.B==='cal'?1:0);
+  gl.uniform1f(U.ia,s.A==='ink'?1:0);gl.uniform1f(U.ib,s.B==='ink'?1:0);gl.uniform1f(U.ka,s.A==='cal'?1:0);gl.uniform1f(U.kb,s.B==='cal'?1:0);gl.uniform1f(U.ga,s.A==='srv'?1:0);gl.uniform1f(U.gb,s.B==='srv'?1:0);
   gl.uniform1f(U.aA,s.A==='ink'?16/9:asp(s.A));gl.uniform1f(U.aB,s.B==='ink'?16/9:asp(s.B));
   gl.uniform2f(U.res,cv.width,cv.height);
   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
