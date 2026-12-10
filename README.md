@@ -58,7 +58,7 @@ Settings, Pages, Deploy from a branch, `main`, folder `/ (root)`. The site then 
 ## Fonts
 
 - Titles: Slight Chance Mono (DJR, Adobe Fonts). The CSS asks for `'Slight Chance Mono'` and `'slight-chance-mono'` first and falls back to Share Tech Mono.
-- To use Slight Chance on the live site, add it to an Adobe Fonts web project, add this site's domain to the project, and paste the project's `<link rel="stylesheet" href="https://use.typekit.net/xxxxxxx.css">` into the `<head>` of `src/template.html`, then rebuild. Do not commit the font files: the Adobe Fonts licence does not allow it.
+- Titles use Slight Chance through the Adobe Fonts web project `dop6ymn` (linked in the `<head>` of `src/template.html` and `media/timeline/index.html`, CSS name `slight-chance`). If the titles fall back to Share Tech Mono on GitHub Pages, add the Pages domain to the web project on fonts.adobe.com. Do not commit the font files: the Adobe Fonts licence does not allow it.
 - Labels: IBM Plex Mono. Body: Crimson Pro. Both load from Google Fonts.
 - All titles are set in capitals with no letter spacing.
 

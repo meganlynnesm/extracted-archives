@@ -245,12 +245,11 @@ const unit={bog:0,srv:1,cal:2};
 function upload(k){const v=vid[k];if(v.readyState>=2&&!v.seeking){gl.activeTexture(gl.TEXTURE0+unit[k]);gl.bindTexture(gl.TEXTURE_2D,tex[k]);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){}}}
 function draw(now){
   raf=0;if(!ok||!visible)return;
-  S+=(P-S)*(reduce?1:0.14);if(Math.abs(P-S)<0.0002)S=P;
+  S+=(P-S)*(reduce?1:0.075);if(Math.abs(P-S)<0.0001)S=P;
   const s=state(S),g=reduce?0:0.85*Math.pow(Math.sin(Math.PI*s.m),1.5);
   const use=new Set([s.A,s.B].filter(k=>k!=='ink'));
-  for(const k of ['bog','srv']){const v=vid[k];if(!v.paused)v.pause();
-    if(v.duration){const sp=SPAN[k],want=Math.min(v.duration-0.04,seg(S,sp[0],sp[1])*v.duration);
-      if(!v.seeking&&Math.abs(v.currentTime-want)>1/60)v.currentTime=want;}
+  for(const k of ['bog','srv']){const v=vid[k];const want=use.has(k)||(k==='bog'&&S<0.45)||(k==='srv'&&S>0.28&&S<0.99);
+    if(want&&v.paused){const q=v.play();if(q)q.catch(()=>{})}else if(!want&&!v.paused)v.pause();
     if(use.has(k))upload(k)}
   if(S>0.7){if(vCal.paused){const q=vCal.play();if(q)q.catch(()=>{})}if(use.has('cal'))upload('cal')}else if(!vCal.paused)vCal.pause();
   gl.viewport(0,0,cv.width,cv.height);
@@ -275,7 +274,7 @@ window.introTick=function(){
     const s=state(p);
     E[0].style.opacity=s.A==='bog'?1:0;E[1].style.opacity=s.A==='srv'?1:(s.B==='srv'?s.m:0);
     ink.style.opacity=s.A==='cal'?1:(s.B==='cal'?s.m:0);
-    for(const k of ['bog','srv']){const v=vid[k];if(v.duration){const sp=SPAN[k];v.currentTime=Math.min(v.duration-0.04,seg(p,sp[0],sp[1])*v.duration)}}
+    for(const k of ['bog','srv']){const v=vid[k];if(v.paused){const q=v.play();if(q)q.catch(()=>{})}}
   }
   const TAG=[[0.08,0.3],[0.44,0.7]];
   TG.forEach((el,i)=>{const t=TAG[i];el.style.opacity=Math.min(seg(p,t[0],t[0]+0.03),1-seg(p,t[1]-0.03,t[1]))});
