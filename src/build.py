@@ -306,5 +306,5 @@ if _os.path.exists(P('titles.json')):
         _pat = _re.compile(r'(<%s\b[^>]*>)\s*%s\s*(</%s>)' % (_x['tag'], _re.escape(_x['text']), _x['tag']))
         t, _n = _pat.subn(lambda m: m.group(1) + _img + m.group(2), t)
         if not _n: print('title not found', _x['text'])
-open(P('../index.html'), 'w').write(t)
+open(P('../presentation.html'), 'w').write(t)
 print('items', len(ITEMS))

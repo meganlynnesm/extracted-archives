@@ -1,0 +1,88 @@
+/* EXTRACTED ARCHIVES, site styles.
+   Written for this project (drafted with Claude) from claude/style-project.md. No CSS framework. */
+:root{color-scheme:dark;--ink:#1B1D1C;--paper:#F4F4F1;--lime:#C2EC5A;--peat:#0F3436;--rule:#B9BCB8;--grey:#5E6360;
+--title:'slight-chance','Slight Chance Mono','Share Tech Mono',monospace;--mono:'IBM Plex Mono',monospace;--body:'Crimson Pro',Georgia,serif;--g:max(5vw,20px,calc((100vw - 1240px)/2))}
+*{box-sizing:border-box;min-width:0;letter-spacing:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--paper);font:300 20px/1.5 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--title);font-weight:400;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,60px)}h3{font-size:clamp(20px,2vw,26px)}p{margin:0 0 1em}
+img,video,svg{display:block;max-width:100%}a{color:inherit;text-underline-offset:4px}ol,ul{list-style:none;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.tag,small{font:400 14px/1.45 var(--mono)}small{display:block;color:var(--rule)}.paper small{color:var(--grey)}
+section{padding:clamp(64px,9vw,136px) var(--g)}.w{max-width:1240px;margin:0 auto}.paper{background:var(--paper);color:var(--ink)}.paper :focus-visible{outline-color:var(--ink)}
+.txt{max-width:36em}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px}
+.lead{max-width:36em;margin:20px 0 48px;font:400 clamp(15px,1.25vw,18px)/1.55 var(--mono);color:var(--rule)}.paper .lead{color:var(--grey)}
+.js .view{display:none}.js .view.on{display:block}.view>section:first-child{padding-top:150px}
+.next{display:block;padding:64px var(--g) 80px;font:400 clamp(24px,3vw,40px)/1.1 var(--title);text-transform:uppercase;text-decoration:none}.next:hover{color:var(--lime)}
+
+/* NAVIGATION. The bar opens sideways from the button. The three lines turn into a cross.
+   Idea: navicon transformicons, Bennett Feely and Sara Soueidan. This version is our own code, not a copy. */
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:stretch;height:60px;pointer-events:none}
+#menu{pointer-events:auto;flex:none;width:60px;height:60px;position:relative;background:var(--ink);z-index:2}
+#menu i{position:absolute;left:18px;width:24px;height:2px;background:var(--paper);top:29px;transition:transform .3s ease,opacity .2s}
+#menu i:nth-child(1){transform:translateY(-8px)}#menu i:nth-child(3){transform:translateY(8px)}
+#menu[aria-expanded=true] i:nth-child(1){transform:rotate(45deg)}#menu[aria-expanded=true] i:nth-child(2){opacity:0}#menu[aria-expanded=true] i:nth-child(3){transform:rotate(-45deg)}
+#menu:hover i{background:var(--lime)}
+#tabs{pointer-events:auto;flex:1;display:flex;align-items:center;gap:clamp(14px,2.6vw,44px);padding:0 24px 0 12px;background:var(--ink);clip-path:inset(0 100% 0 0);visibility:hidden;transition:clip-path .45s cubic-bezier(.6,0,.2,1),visibility 0s .45s}
+#tabs.open{clip-path:inset(0);visibility:visible;transition:clip-path .45s cubic-bezier(.6,0,.2,1)}
+#tabs a{flex:none;font:400 15px/60px var(--mono);text-decoration:none;white-space:nowrap}#tabs a:hover,#tabs a[aria-current]{color:var(--lime)}#tabs a:last-child{margin-left:auto}
+@media(max-width:900px){#tabs{overflow-x:auto;gap:22px}#tabs a:last-child{margin-left:0}}
+
+/* LANDING */
+#home{position:relative;height:100svh;overflow:hidden}#home video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#home::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,29,28,.1) 40%,rgba(27,29,28,.78))}
+#home div{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(36px,8vh,84px)}
+#home h1{font-size:clamp(40px,8.6vw,132px)}#home h1 img{max-width:100%;width:auto}#home p{font:400 clamp(18px,2vw,28px)/1.3 var(--mono);margin:18px 0 0}
+#pause{position:absolute;z-index:3;right:var(--g);top:0;height:60px;font:400 14px var(--mono)}
+
+/* PROJECT: one sentence that opens. Plain HTML details element, no script. */
+.ask{min-height:100svh;display:flex;align-items:center}.ask details{width:100%}
+.ask summary{list-style:none;cursor:pointer;font-size:clamp(28px,4.3vw,62px);line-height:1.16;max-width:21em;text-wrap:pretty}.ask summary::-webkit-details-marker{display:none}
+.ask summary b{display:inline-block;margin-top:28px;font:400 16px/1 var(--mono);padding:14px 18px;background:var(--lime);color:var(--ink)}.ask summary b::before{content:"Read the description"}.ask [open] summary b::before{content:"Close"}
+.ask details>div{columns:2;column-gap:56px;margin-top:56px;max-width:1100px}.ask details p{break-inside:avoid}@media(max-width:800px){.ask details>div{columns:1}}
+
+/* METHODOLOGY */
+.jump{display:flex;flex-wrap:wrap;gap:10px 32px;font:400 16px var(--mono);margin-top:24px}.mode{margin-top:88px}.fill{border:1px dashed var(--rule);padding:28px}.fill small{margin-bottom:16px;color:var(--lime)}
+.wide{overflow-x:auto;margin-top:40px}.wide svg{width:100%;min-width:760px;height:auto}
+.row{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px calc(-1*var(--g)) 0;padding:0 var(--g) 24px;scroll-padding:var(--g);scrollbar-color:var(--rule) transparent}
+.row li{flex:0 0 min(620px,84vw);scroll-snap-align:start}.row li img,.row .blank{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1);margin-bottom:20px}.row h3{margin-bottom:12px}.row p{margin-bottom:.6em}.row b{font-weight:400;color:var(--lime)}
+.row .third{flex-basis:min(420px,84vw)}.row .blank{border:1px dashed var(--rule);padding:20px;aspect-ratio:420/388}
+
+/* STORYBOARD, carried over from the presentation page */
+.sb-scroll{overflow-x:auto;margin-top:40px;padding-bottom:10px;scrollbar-color:var(--rule) transparent}.sb{display:grid;grid-template-columns:76px repeat(8,minmax(124px,1fr));gap:14px 12px;min-width:1180px;align-items:start}
+.sb .tag{text-align:center;text-transform:uppercase;font-size:12px}.sb .tag.l{color:var(--lime)}.sb-h{align-self:end}.sb-row{align-self:center;text-align:left!important}
+.sb-cell{display:block;width:100%;cursor:zoom-in}.sb-cell .im{display:block;aspect-ratio:400/150;overflow:hidden;outline:1px solid #555}.sb-cell img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.sb-cell .tag{display:block;margin-top:6px}.sb-cell:hover img,.sb-cell:focus-visible img{filter:none}
+.sb-cell.tall{height:100%;display:flex;flex-direction:column}.sb-cell.tall .im{aspect-ratio:auto;flex:1}.sb-stack{display:grid;gap:10px}.sb-empty::before{content:"";display:block;aspect-ratio:400/150;outline:1px dashed #888}.sb-empty .tag{display:block;margin-top:6px}
+.sb-zoom{display:grid;grid-template-columns:repeat(8,1fr);position:relative;align-items:center;padding:12px 0}.sb-zoom em{display:none}.sb-zoom .zl{grid-row:1;grid-column:1/-1;height:1px;background:var(--rule)}.sb-zoom b{grid-row:1;justify-self:center;font-weight:400;font-size:16px;background:var(--ink);padding:0 10px;position:relative}.sb-zoom b.l{color:var(--lime)}
+dialog{background:var(--ink);color:var(--paper);border:1px solid var(--lime);padding:20px;width:min(560px,92vw)}dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{width:100%;max-height:56vh;object-fit:contain;margin-bottom:14px}dialog button{min-height:44px;font:400 15px var(--mono);color:var(--lime)}
+
+/* CONCEPT */
+.hero{min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--ink),rgba(27,29,28,.1) 70%),url(../media/merged.jpg) center/cover}.hero h2{font-size:clamp(40px,7.2vw,108px);max-width:11em}
+.hero p{font-size:clamp(20px,2vw,27px);max-width:30em;margin:24px 0 0}
+.mapstage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px;margin-top:40px;align-items:center}.mframe{position:relative;aspect-ratio:1300/1670;max-height:90vh;width:100%;order:2}.ml{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}.ml.on{opacity:1}
+.mleg{display:grid;gap:6px}.mlg{display:grid;grid-template-columns:20px 1fr;column-gap:16px;text-align:left;width:100%;padding:10px 12px;opacity:.5;transition:opacity .3s,background .3s}.mlg:hover{opacity:.85}.mlg[aria-pressed=true]{opacity:1;background:#e6e7e1}.mlg .sw{grid-row:1/4;width:16px;height:16px;margin-top:4px;outline:1px solid var(--ink)}.mlg .line{height:4px;margin-top:10px;background:var(--lime)}.mlg .plus{outline:0;font:500 24px/18px var(--mono)}.mlg .lt{font:400 17px/1.4 var(--title);text-transform:uppercase}.mlg .ld{font:400 14px/1.45 var(--mono)}.mlg .ls{font:400 13px/1.4 var(--mono);color:var(--grey)}.mact{display:flex;gap:24px;margin:18px 12px}.mact button,.filt button{min-height:44px;font:400 15px var(--mono);text-decoration:underline;text-underline-offset:4px}@media(max-width:800px){.mapstage{grid-template-columns:1fr}.mframe{order:-1}}
+.filt{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 20px}.filt button{text-decoration:none}.filt [aria-pressed=true]{color:var(--lime);text-decoration:underline}.refs .news li{display:grid;grid-template-columns:7.5em 1fr;gap:0 16px;max-width:none;margin-bottom:14px;font-size:18px;line-height:1.4}.refs .news li[hidden]{display:none}.refs .news time{font:400 14px/1.8 var(--mono);color:var(--rule)}.refs .news span{color:var(--rule)}@media(max-width:600px){.refs .news li{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}.pair.flip>div{order:-1}.pair video{max-height:88vh;width:auto;margin:auto}.pair .lead{margin-bottom:0}@media(max-width:800px){.pair{grid-template-columns:1fr}.pair>div{order:-1}}
+.tl iframe{width:100%;height:860px;border:0;background:var(--ink)}
+
+/* DATA, BIBLIOGRAPHY, PRESENTATION */
+table{width:100%;border-collapse:collapse;margin-top:32px;line-height:1.4;font-size:18px}th{font:400 14px var(--mono);color:var(--rule);text-align:left}.paper th{color:var(--grey)}td,th{padding:11px 26px 11px 0;vertical-align:top}td:first-child{width:24%}td code,.how code{font:400 15px/1.4 var(--mono);overflow-wrap:anywhere}
+pre.snip{margin:0;background:#262928;padding:22px;font:400 14px/1.6 var(--mono);overflow-x:auto}
+@media(max-width:800px){.two{grid-template-columns:1fr}thead{display:none}table,tbody,tr,td{display:block;width:auto!important}td{padding:2px 0}tr{padding:14px 0}}
+.refs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:56px;align-items:start}.refs nav{position:sticky;top:90px;font:400 15px/1.45 var(--mono)}.refs nav li{margin-bottom:12px}.refs nav a{text-decoration:none}.refs nav a:hover{color:var(--lime)}.refs section{padding:0 0 72px}.refs h3{margin-bottom:24px;color:var(--lime)}.refs li li,.refs section li{margin-bottom:24px;max-width:40em}.refs p{margin:0}.refs p a{text-decoration-thickness:1px;text-decoration-color:#7b807d}.refs p a:hover{color:var(--lime)}.refs .an{margin-top:6px;padding-left:1.6em;color:var(--rule)}@media(max-width:800px){.refs{grid-template-columns:1fr;gap:40px}.refs nav{position:static}}
+.pres{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:linear-gradient(0deg,var(--ink),rgba(27,29,28,.15)),url(../media/render-extract.jpg) center/cover}.btn{display:inline-block;margin-top:28px;font:400 17px/1 var(--mono);padding:18px 22px;background:var(--lime);color:var(--ink);text-decoration:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Type roles: titles and headers in Slight Chance Mono, captions and subtitles in IBM Plex Mono */
+.sb .sb-h,.sb-zoom b,.refs h3{font-family:var(--title)}
+dialog p,dialog figcaption,figcaption{font:400 14px/1.45 var(--mono)}
+/* Diagram type, set by class so every diagram follows the same three levels */
+svg .d1{font-family:var(--title);font-size:19px;fill:var(--paper);text-transform:uppercase}
+svg .d2{font-family:var(--title);font-size:15px;fill:var(--paper);text-transform:uppercase}
+svg .d3{font-family:var(--mono);font-size:12px;fill:var(--rule)}
+svg .d3.l{fill:var(--lime)}
+.dcap{margin:14px 0 0;max-width:46em}
+.posmap a:hover .d3,.posmap a:focus-visible .d3{fill:var(--lime)}
+.dtab{overflow-x:auto}.dtab table{min-width:820px;margin-top:8px}.dtab td small{margin-top:4px}.dtab td:first-child{width:26%}.dtab td:nth-child(2){width:13%;font:400 14px/1.45 var(--mono);color:var(--rule)}.dtab a{text-decoration-thickness:1px;text-underline-offset:3px}.dtab a:hover{color:var(--lime)}.dtab td{padding-bottom:22px}
