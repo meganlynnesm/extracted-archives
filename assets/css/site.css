@@ -85,4 +85,4 @@ svg .d3{font-family:var(--mono);font-size:12px;fill:var(--rule)}
 svg .d3.l{fill:var(--lime)}
 .dcap{margin:14px 0 0;max-width:46em}
 .posmap a:hover .d3,.posmap a:focus-visible .d3{fill:var(--lime)}
-.dtab{overflow-x:auto}.dtab table{min-width:980px;margin-top:8px}.dtab td small{margin-top:4px}.dtab td small.dd{color:var(--lime);margin-top:6px}.dtab td:nth-child(1){width:22%}.dtab td:nth-child(2){width:32%}.dtab td:nth-child(3){width:19%}.dtab a{text-decoration-thickness:1px;text-underline-offset:3px}.dtab a:hover{color:var(--lime)}.dtab td{padding-bottom:26px}
+.dtab table{margin-top:8px}.dtab td small{margin-top:4px}.dtab td:nth-child(1){width:34%}.dtab td:nth-child(2){width:22%}.dtab a{text-decoration-thickness:1px;text-underline-offset:3px}.dtab a:hover{color:var(--lime)}.dtab td{padding-bottom:20px}
