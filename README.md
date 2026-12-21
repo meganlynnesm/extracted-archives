@@ -36,7 +36,8 @@ The website is plain HTML, CSS and JavaScript with no build step. Edit `index.ht
 8. Extraction: the servers-into-bog render.
 9. Prototypes walk-through: archive timeline (live, drag sideways), archive receipts, vertical section (Planetary Media film), shared elements (table to ring diagram).
 10. Prototype archive: earlier prototypes in a sideways gallery, each linking to its live page.
-11. Footer link to `loop.html`: the bog to server hall video, full screen and looping (`media/poster_loop.mp4`).
+11. Zine: the Extracted Archives zine as a book to flip through (side A, 12 pages in reading order), and side B flat. Pages cut from `PM_final_zine.pdf` into `assets/media/zine/`.
+12. Footer link to `loop.html`: the bog to server hall video, full screen and looping (`media/poster_loop.mp4`).
 
 ## Files
 

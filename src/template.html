@@ -28,7 +28,6 @@ video,img{display:block;width:100%}
 <link rel="stylesheet" href="https://use.typekit.net/dop6ymn.css">
 </head>
 <body>
-<a class="to-site" href="index.html">Website</a>
 
 <style>
 .rail{position:fixed;left:0;top:0;bottom:0;width:40px;z-index:20;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(244,244,241,.35) 0 1px,transparent 1px 24px) 18px 0/10px 100% no-repeat,repeating-linear-gradient(180deg,rgba(244,244,241,.6) 0 1px,transparent 1px 120px) 18px 0/16px 100% no-repeat}
@@ -299,8 +298,101 @@ img.ttl{display:inline-block!important;position:static!important;inset:auto!impo
 .mlg .ld{font:400 15px/1.3 'Crimson Pro',serif}
 .mlg .ls{font:400 10px/1.35 'IBM Plex Mono',monospace;text-transform:uppercase;color:#6b6f6c}
 @media (max-width:820px){.mapstage{grid-template-columns:1fr}.mframe{grid-column:1;height:auto;width:100%}.mleg{grid-column:1;justify-self:start;order:2}}
-.to-site{position:fixed;z-index:30;top:14px;right:max(2vw,14px);min-height:44px;display:inline-flex;align-items:center;padding:0 12px;background:rgba(27,29,28,.72);color:var(--paper);font:400 14px/1 'IBM Plex Mono',monospace;text-decoration:none}.to-site:hover,.to-site:focus-visible{color:var(--lime)}
 </style>
+<section class="zine" id="zine" aria-labelledby="zineTitle">
+<div class="zn-w">
+  <div class="zn-head">
+    <h2 id="zineTitle">Zine</h2>
+    <p class="zn-lead">Extracted Archives, a tabloid sheet printed on both sides. Side A folds into a 12-page strip, from the bog records to the server records. Side B shows a map of peatland and a map of data centres in Ireland. Part of final review.</p>
+    <div class="zn-ctl" role="group" aria-label="Zine view">
+      <button type="button" data-zv="flip" aria-pressed="true">Flip</button>
+      <button type="button" data-zv="b" aria-pressed="false">Side B, flat</button>
+    </div>
+    <p class="zn-nav" id="znNav"><button type="button" id="znPrev" aria-label="Previous page">Previous</button><span id="znPg" aria-live="polite">Cover</span><button type="button" id="znNext" aria-label="Next page">Next</button></p>
+  </div>
+  <div class="zn-stage" id="znStage">
+    <div class="zn-book" id="znBook" aria-label="The zine as a book: click a page or use the arrow keys to turn it"></div>
+    <img class="zn-flat" id="znB" src="assets/media/zine/side-b.jpg" alt="Zine side B, flat: data centres and grid map, and peatland map" loading="lazy" hidden>
+  </div>
+</div>
+</section>
+<style>
+.zine{background:var(--paper);color:var(--ink);min-height:100svh;display:flex;align-items:center;padding:clamp(64px,10vh,120px) max(6vw,20px)}
+.zn-w{width:100%;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.zine h2{margin:0;font:400 clamp(40px,5vw,72px)/1 'slight-chance','Slight Chance Mono','Share Tech Mono',monospace;text-transform:uppercase;text-align:left}
+.zn-lead{margin:18px 0 28px;font:400 16px/1.55 'IBM Plex Mono',monospace;color:#5E6360;text-align:left}
+.zn-ctl{display:flex;flex-wrap:wrap;gap:20px}
+.zn-ctl button{background:none;border:0;padding:0;min-height:44px;font:400 15px 'IBM Plex Mono',monospace;color:var(--ink);cursor:pointer;text-decoration:none}
+.zn-ctl button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+.zn-slide{display:flex;align-items:center;gap:12px;margin-top:14px;font:400 13px 'IBM Plex Mono',monospace;color:#5E6360}
+.zn-slide input{flex:1;accent-color:var(--ink)}
+.zn-slide[hidden]{display:none}
+.zn-stage{position:relative;height:min(70svh,640px);display:flex;align-items:center;justify-content:center}
+.zn-flat[hidden],.zn-3d[hidden]{display:none!important}
+.zn-flat{max-width:100%;max-height:100%;box-shadow:0 0 0 1px #B9BCB8}
+.zn-3d{perspective:3200px;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.zn-rig{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform-origin:0 50%}
+.zn-p{position:absolute;top:0;left:100%;width:100%;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.zn-root{position:relative;left:0}
+.zn-face,.zn-back{position:absolute;inset:0;backface-visibility:hidden}
+.zn-face img{width:100%;height:100%;display:block}
+.zn-face{box-shadow:inset 0 0 0 1px rgba(27,29,28,.15)}
+.zn-back{background:#e9e9e4;transform:rotateY(180deg)}
+.zn-nav{display:flex;align-items:center;gap:18px;margin:14px 0 0;font:400 13px 'IBM Plex Mono',monospace;color:#5E6360}
+.zn-nav[hidden],.zn-book[hidden]{display:none!important}
+.zn-nav button{background:none;border:0;padding:0;min-height:44px;font:400 15px 'IBM Plex Mono',monospace;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.zn-nav button:disabled{opacity:.3;cursor:default}
+.zn-book{position:relative;perspective:2600px;width:100%;height:100%}
+.zn-spread{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.zn-leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.zn-leaf.on{transform:rotateY(-180deg)}
+.zn-leaf>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 0 0 1px rgba(27,29,28,.15)}
+.zn-leaf>div img{width:100%;height:100%;display:block}
+.zn-leaf .bk{transform:rotateY(180deg)}
+@media (max-width:820px){.zn-w{grid-template-columns:1fr}.zn-stage{height:60svh}}
+@media (prefers-reduced-motion:reduce){.zn-p,.zn-leaf,.zn-spread{transition:none}}
+</style>
+<script>
+/* ZINE: side A as a 12-page book to flip through (row 2 turned upright), or side B flat.
+   Pages cut from the print PDF (PM_final_zine.pdf). Plain JavaScript and CSS 3D, written with Claude. */
+{
+const PW=425,PH=367;
+/* Flip: six leaves, each with a page on the front and the next page on the back, turned around the spine */
+const book=document.getElementById('znBook'),pg=document.getElementById('znPg'),prev=document.getElementById('znPrev'),next=document.getElementById('znNext');
+const spread=document.createElement('div');spread.className='zn-spread';book.appendChild(spread);
+const src=n=>'assets/media/zine/p'+String(n).padStart(2,'0')+'.jpg';
+const leaves=[];
+for(let k=0;k<6;k++){
+  const l=document.createElement('div');l.className='zn-leaf';
+  l.innerHTML='<div class="fr"><img alt="Page '+(2*k+1)+'" src="'+src(2*k+1)+'" loading="lazy"></div><div class="bk"><img alt="Page '+(2*k+2)+'" src="'+src(2*k+2)+'" loading="lazy"></div>';
+  l.onclick=()=>{l.classList.contains('on')?go(k):go(k+1)};
+  spread.appendChild(l);leaves.push(l);
+}
+let at=0;   // number of leaves turned, 0 = closed on the front cover, 6 = closed on the back cover
+function size(){
+  const w=Math.min(book.clientWidth*0.95/2,book.clientHeight*0.9*PW/PH),h=w*PH/PW;
+  spread.style.width=2*w+'px';spread.style.height=h+'px';spread.style.marginTop=(-h/2)+'px';
+  const shift=at===0?-w*1.5:at===6?-w*0.5:-w;   // centre the closed covers, centre an open spread
+  spread.style.transform='translateX('+shift+'px)';
+}
+function go(n){
+  at=Math.max(0,Math.min(6,n));
+  leaves.forEach((l,i)=>{const on=i<at;l.classList.toggle('on',on);l.style.zIndex=on?i+1:6-i});
+  pg.textContent=at===0?'Cover':at===6?'Back cover':'Pages '+(2*at)+' and '+(2*at+1);
+  prev.disabled=at===0;next.disabled=at===6;size();
+}
+prev.onclick=()=>go(at-1);next.onclick=()=>go(at+1);
+book.tabIndex=0;book.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+addEventListener('resize',size);go(0);
+const views={flip:book,b:document.getElementById('znB')};
+document.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-zv]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  Object.entries(views).forEach(([k,el])=>{el.hidden=k!==b.dataset.zv});
+  document.getElementById('znNav').hidden=b.dataset.zv!=='flip';if(b.dataset.zv==='flip')size();
+});
+}
+</script>
+
 <footer class="tag">
 <span>Extracted Archives, CDP colloquium final review</span>
 <a class="foot-link" href="index.html">Back to the website</a>
@@ -319,7 +411,7 @@ else{
 const depth=document.getElementById('depth');
 // prototypes walk-through: the step nearest the middle of the screen is shown in the panel
 const wSteps=[...document.querySelectorAll('.walk .step')],wMed=[...document.querySelectorAll('.walk .wm')];let wCur=-1;
-{const g=document.getElementById('gallery');let d=null;if(g)g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;g.classList.remove('drag')});}
+{const g=document.getElementById('gallery');let d=null;if(g)g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('a'))return;d={x:e.clientX,s:g.scrollLeft};g.classList.add('drag')});addEventListener('pointermove',e=>{if(d)g.scrollLeft=d.s-(e.clientX-d.x)});addEventListener('pointerup',()=>{d=null;if(g)g.classList.remove('drag')});}
 function fitTl(){document.querySelectorAll('.wm.tl,.tl-inl').forEach(b=>{const f=b.querySelector('iframe');const s=b.clientWidth/900;f.style.transform=`scale(${s})`})}
 addEventListener('resize',fitTl);requestAnimationFrame(fitTl);
 function walkTick(){let best=0,bd=1e9;wSteps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=i}});

@@ -12,7 +12,7 @@ function show(){
   views.forEach(x=>x.classList.toggle('on',x===v));
   tabs.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   t===v?scrollTo({top:0,behavior:'instant'}):t.scrollIntoView();
-  if(innerWidth<900||v.id==='home')open(false);
+  open(v.id!=='home');   // the bar stays open on every page past the landing page
 }
 document.documentElement.classList.add('js');addEventListener('hashchange',show);show();
 const vid=document.querySelector('#home video'),p=document.getElementById('pause');
