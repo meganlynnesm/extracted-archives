@@ -98,7 +98,7 @@ See `STYLE.md` for the full rules.
 - Server hall mock-up: rendered in three.js for this project (`tools/server-hall`). Material textures from ambientCG (CC0): Sheet Metal 001 and 002, Metal 012, Painted Metal 004, Corrugated Steel 005.
 - Storyboard and timeline photographs: each image's source and link is shown in the site (storyboard popups and timeline captions).
 - Map layers: Irish Peat Soils Map (Gilet et al. 2024) and NI peatland survey 1988; CORINE Land Cover 2018 (EPA; UKCEH, OGL); OpenStreetMap contributors (ODbL), Nov and Dec 2026; Atlas of Data Centre Politics, Oct 2026.
-- Data: CSO Data Centres Metered Electricity 2025; OpenStreetMap via Overpass (ODbL); Molloy and O'Connell 2020 (Glenulra pollen); Rosca et al. 2018 (Liffey Head Bog metals); CEDaCI 2019 and 2020; USGS.
+- Data: CSO Data Centres Metered Electricity 2025; OpenStreetMap via Overpass (ODbL); O'Connell, Molloy and Jennings 2020 (Glenulra pollen); Rosca et al. 2018 (Liffey Head Bog metals); CEDaCI 2019 and 2020; USGS; Viegand Maagøe 2024 (Nordic Council of Ministers, server materials). The full list with notes is on the website's Data tab.
 - Bibliography: the full list with notes is on the website's Bibliography tab.
 
 ## Server hall tool
